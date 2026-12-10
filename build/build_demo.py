@@ -63,6 +63,7 @@ for x in rows:
 data["surveys"] = surveys; data["bank"] = bank
 _simf = os.path.join(HERE, "similarity.json")
 data["sim"] = json.load(open(_simf, encoding="utf-8"))["rows"] if os.path.exists(_simf) else {}
+_vf = os.path.join(HERE, "vnr.json"); data["vnr"] = json.load(open(_vf, encoding="utf-8")) if os.path.exists(_vf) else None
 # where each data-source GAIN example's questionnaire, report, data and methodology were found (build/mk_gain_docs.py)
 _docf = os.path.join(HERE, "gain_docs.json"); data["docs"] = {}; data["docsDate"] = ""
 if os.path.exists(_docf):
