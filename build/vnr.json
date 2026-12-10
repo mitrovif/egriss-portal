@@ -64,6 +64,14 @@
   "HND": [
    "vnr/honduras/",
    "Inserts laid out like Honduras's 2024 review, in Spanish"
+  ],
+  "COL": [
+   "vnr/colombia/",
+   "Inserts laid out like Colombia's 2024 review, in Spanish"
+  ],
+  "PSE": [
+   "vnr/palestine/",
+   "Inputs by the UN's recommended review outline"
   ]
  },
  "generic": [

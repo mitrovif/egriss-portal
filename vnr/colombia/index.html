@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colombia review inserts mock-up</title>
+<meta name="description" content="A mock-up showing how official figures on victims of forced displacement could be inserted into Colombia's national SDG review, laid out the way its 2024 review writes about victims of the armed conflict, with the insert text in Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one A4 report page on a grey desk, following the reviewed report's own rhythm: an italic blue heading, a yellow call-out box at the left with one figure in bold, two narrow justified columns with bold emphasis. One theme by choice: it stands in for a printed page. */
+  --desk:#6f7680; --page:#fbfaf6; --ink:#26282c; --blue:#3a78c2; --yellow:#f2b632; --ins:#0f7f86; --insbg:#eaf5f4; --flag:#8a4b12; --flagbg:#fdf1e7;
+  --body:"Open Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 14px/1.6 var(--body)}
+.mock{background:var(--flagbg);color:var(--flag);padding:10px 16px;font-size:13px;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+.mock b{border:1px solid currentColor;border-radius:2px;padding:1px 7px;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+.key{max-width:794px;margin:14px auto 0;padding:0 16px;color:#fff;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.wrap{padding:14px 16px 40px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.page{background:var(--page);width:100%;max-width:794px;min-height:1040px;padding:64px clamp(18px,7vw,60px) 80px;position:relative;box-shadow:0 2px 14px rgba(0,0,0,.35);display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:26px;align-items:start}
+.call{background:var(--yellow);border-radius:14px;padding:44px 18px 22px;margin-top:150px;position:relative;font:800 17px/1.35 var(--body);color:#1f1a0c}
+.call::before{content:"$";position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:#fff;border:3px solid var(--yellow);display:grid;place-items:center;font:700 28px var(--body);color:#1f1a0c}
+.call small{display:block;font:600 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#5c4708;margin-bottom:8px}
+h1{font:italic 700 15px var(--body);color:var(--blue);margin:0 0 12px}
+.cols{columns:2;column-gap:22px}
+.cols>*{break-inside:avoid}
+p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.nat{color:#6a7079}
+.nat small,.ins>small{display:block;font:700 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;text-align:left}
+.nat small{color:#8a9098}
+.ins{border-left:4px solid var(--ins);background:var(--insbg);padding:10px 12px 1px;margin:0 0 14px}
+.ins>small{color:var(--ins)}
+.note{font-size:12px;color:var(--flag);background:var(--flagbg);padding:8px 12px;margin:0 0 14px;text-align:left;line-height:1.45}
+.pn{position:absolute;bottom:26px;left:clamp(18px,7vw,60px);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 12px var(--body);display:grid;place-items:center}
+.about{background:#fff;max-width:794px;width:100%;padding:22px clamp(18px,7vw,60px);box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.about h2{font:800 17px var(--body);margin:0 0 8px}.about li{margin:4px 0}.about p{text-align:left}
+a{color:#176fa3}a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:660px){.page{grid-template-columns:minmax(0,1fr);min-height:0}.call{margin-top:40px}.cols{columns:1}p{text-align:left}}
+</style>
+</head>
+<body>
+<div class="mock" lang="en"><b>Mock-up</b><span>Prepared by the EGRISS Secretariat to show how official figures on victims of forced displacement could sit in Colombia's national SDG review. Not a government document. Figures were read from a DANE press release and are not confirmed by DANE for this use.</span></div>
+<div class="key" lang="en"><span><i style="background:#d7dadd"></i>Grey text: what the 2024 review said, paraphrased</span><span><i style="background:#0f7f86"></i>Teal blocks: text proposed for insertion, in Spanish</span><span><i style="background:#f5d9bf"></i>Orange notes: for us, in English</span></div>
+
+<div class="wrap">
+<div class="page">
+  <div>
+    <div class="call"><small lang="en">Proposed call-out</small>Según el DANE, en 2022 el 51,9% de las personas desplazadas en las cabeceras vivía en pobreza monetaria: 15 puntos porcentuales por encima del total nacional</div>
+  </div>
+  <div>
+    <h1>Víctimas del conflicto armado</h1>
+    <div class="cols">
+      <p class="nat"><small lang="en">From the 2024 review</small>El informe de 2024 presenta los resultados de la Cuarta Encuesta Nacional de Verificación (2023), según la cual la pobreza monetaria alcanza al 76,1% de las víctimas de desplazamiento forzado, con mayor incidencia entre las mujeres.</p>
+      <div class="ins"><small lang="en">Proposed insert · official statistics</small>
+        <p><b>Las estadísticas oficiales confirman la brecha.</b> El DANE mide la pobreza monetaria con enfoque diferencial para la población víctima del conflicto. En 2022, el 51,9% de las personas desplazadas en las cabeceras y el 51,2% en los centros poblados y rural disperso se encontraba en situación de pobreza monetaria. Para el total de la población víctima, las cifras fueron 49,7% y 50,8%, respectivamente.</p>
+        <p>La brecha frente al total nacional fue de <b>15,0 puntos porcentuales para la población desplazada</b> y de 13,5 puntos para el total de la población víctima. En pobreza extrema, la brecha fue de 8,1 y 7,4 puntos porcentuales.</p>
+      </div>
+      <div class="ins"><small lang="en">Proposed insert · how the figures are produced</small>
+        <p><b>Un registro administrativo integrado a las encuestas.</b> Estas cifras son posibles porque el DANE y la Unidad para las Víctimas cruzan el Registro Único de Víctimas con la Gran Encuesta Integrada de Hogares y con el Censo Nacional de Población y Vivienda. Con el mismo procedimiento pueden producirse otros indicadores de los ODS para la población víctima, como seguridad alimentaria, educación y empleo.</p>
+      </div>
+      <div class="note" lang="en">The 2024 review uses a verification survey (76.1% poor); DANE's official measure gives about 52%. The two differ in source, year and method, so the insert presents DANE's figure as a complement, not a correction. Colombia would need to decide how to show both.</div>
+      <div class="note" lang="en">The description of the register being linked to the household survey and the census comes from what DANE and the Victims Unit reported to the GAIN survey. The Spanish was drafted by us and needs a native review.</div>
+    </div>
+  </div>
+  <div class="pn">48</div>
+</div>
+
+<div class="about" lang="en">
+  <h2>How this fits Colombia's review</h2>
+  <p>Colombia's 2024 review is thematic, built around the right to food, with photographs and large call-out boxes. It covers victims of the armed conflict in a section of its own under vulnerable groups, and writes about "víctimas" and "desplazamiento forzado"; about nine of its 149 pages mention them.</p>
+  <ul>
+    <li>The inserts follow that section's form: an italic heading, two narrow columns with bold emphasis, and one yellow call-out carrying a single figure.</li>
+    <li>What we add is the official DANE measure and an account of how it is produced, which the 2024 text does not give.</li>
+    <li>No photographs, government logo or cover are reproduced.</li>
+    <li>Colombia is not among the countries presenting a review in 2027; this shows the fit for its national SDG reporting or a later review.</li>
+  </ul>
+  <p>Sources: <a href="https://hlpf.un.org/sites/default/files/vnrs/2024/VNR%202024%20Colombia%20Report.pdf">Colombia's 2024 Voluntary National Review</a>; <a href="https://www.dane.gov.co/files/operaciones/PM/cp-PMEnfoqueDiferencial-2022.pdf">DANE, pobreza monetaria con enfoque diferencial, 2022</a>, page 3; <a href="../../#sdg/COL">Colombia in the EGRISS portal</a>.</p>
+</div>
+</div>
+</body>
+</html>

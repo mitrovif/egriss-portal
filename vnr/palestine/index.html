@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State of Palestine review inputs mock-up</title>
+<meta name="description" content="A mock-up of inputs on refugees for the State of Palestine's Voluntary National Review, laid out by the sections the United Nations recommends for a review, with the one published figure held and frames for the statistics bureau to fill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one report column with the SDG visual identity, ordered by the sections the UN recommends for a review; frames to fill are shown as dashed boxes */
+  --paper:#f6f7f9; --sheet:#ffffff; --ink:#14213a; --soft:#4b5872; --rule:#d9dee7; --g8:#a21942; --host:#8a93a6; --tint:#f4eef0; --flag:#8a4b12; --flagbg:#fdf1e7;
+  --display:"Oswald","Arial Narrow",Arial,sans-serif; --body:"Roboto","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body)}
+.sheet{max-width:860px;margin:0 auto;background:var(--sheet);padding:0 0 48px;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.strip{display:flex;height:8px}.strip i{flex:1}
+.pad{padding-left:clamp(16px,5vw,52px);padding-right:clamp(16px,5vw,52px)}
+.mock{background:var(--flagbg);color:var(--flag);border-bottom:1px solid var(--rule);padding:10px clamp(16px,5vw,52px);font-size:13.5px;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.mock b{border:1px solid currentColor;border-radius:2px;padding:1px 7px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+header{padding-top:36px;padding-bottom:26px;border-bottom:3px solid var(--ink)}
+.kicker{font:500 12.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--g8);margin:0 0 10px}
+h1{font:700 clamp(26px,4.4vw,38px)/1.14 var(--display);margin:0;text-transform:uppercase;text-wrap:balance}
+.dek{font-size:17px;color:var(--soft);max-width:62ch;margin:14px 0 0}
+section{padding-top:32px}
+h2{font:700 21px/1.2 var(--display);margin:0 0 6px;text-transform:uppercase;text-wrap:balance}
+h2 small{display:block;font:500 12px var(--body);letter-spacing:.1em;color:var(--soft);margin-bottom:6px}
+p{margin:10px 0;max-width:66ch}
+.fill{border:1.5px dashed var(--host);padding:10px 14px;color:var(--soft);font-size:15px;max-width:66ch;margin:10px 0}
+.fill b{color:var(--ink)}
+.goal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 18px;border-top:4px solid var(--g8);padding-top:14px;margin-top:14px}
+.goal>img{width:72px;height:72px;grid-row:1 / span 4}
+.goal h3{font:600 17px/1.2 var(--display);text-transform:uppercase;color:var(--g8);margin:0}
+.bars{display:flex;flex-direction:column;gap:8px;margin:8px 0 2px;max-width:520px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:18px;background:var(--c)}.bar b{font-variant-numeric:tabular-nums}
+.bar .tr{background:#eef0f4}
+.note{font-size:13.5px;color:var(--soft);max-width:70ch;margin:6px 0 0}
+.warn{font-size:13.5px;color:var(--flag);background:var(--flagbg);padding:8px 12px;margin:12px 0 0;max-width:70ch}
+.box{background:var(--tint);border-left:4px solid var(--g8);padding:14px 18px;margin-top:12px;max-width:70ch}
+.box b{font:600 15px var(--display);text-transform:uppercase;letter-spacing:.02em;display:block;margin-bottom:4px}
+.tw{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font:500 11.5px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}td.n{font-weight:700;white-space:nowrap}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--soft)}
+a{color:#176fa3}a:focus-visible{outline:2px solid var(--g8);outline-offset:2px}
+@media (max-width:640px){.sheet{border:0}.goal{grid-template-columns:52px minmax(0,1fr)}.goal>img{width:52px;height:52px}.bar{grid-template-columns:90px minmax(0,1fr) 50px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="strip" aria-hidden="true"><i style="background:#e5243b"></i><i style="background:#dda63a"></i><i style="background:#4c9f38"></i><i style="background:#c5192d"></i><i style="background:#ff3a21"></i><i style="background:#26bde2"></i><i style="background:#fcc30b"></i><i style="background:#a21942"></i><i style="background:#fd6925"></i><i style="background:#dd1367"></i><i style="background:#fd9d24"></i><i style="background:#bf8b2e"></i><i style="background:#3f7e44"></i><i style="background:#0a97d9"></i><i style="background:#56c02b"></i><i style="background:#00689d"></i><i style="background:#19486a"></i></div>
+  <div class="mock"><b>Mock-up</b><span>Prepared by the EGRISS Secretariat as a starting point for the Palestinian Central Bureau of Statistics. Not a government document. One figure is held; dashed boxes are frames for the Bureau to fill. The layout follows the UN's recommended outline, not the State of Palestine's own review, which we could not retrieve.</span></div>
+
+  <header class="pad">
+    <p class="kicker">Inputs for a Voluntary National Review</p>
+    <h1>Refugees in the SDGs: State of Palestine</h1>
+    <p class="dek">Where figures by refugee status could go in the review, section by section, using what the Palestinian Central Bureau of Statistics already publishes.</p>
+  </header>
+
+  <section class="pad">
+    <h2><small>FOR THE MAIN MESSAGES</small>One sentence</h2>
+    <p>The Palestinian Central Bureau of Statistics records refugee status in its main household surveys, which allows SDG indicators to be reported separately for refugees and non-refugees.</p>
+  </section>
+
+  <section class="pad">
+    <h2><small>FOR THE SECTION ON LEAVING NO ONE BEHIND</small>Who, how identified, what is being done</h2>
+    <div class="fill"><b>Who.</b> For the Bureau and UNRWA to supply: the number of registered refugees, and of people displaced within the Gaza Strip and the West Bank.</div>
+    <p><b>How they are identified.</b> The Labour Force Survey and the Multiple Indicator Cluster Survey record refugee status, and the Bureau draws on UNRWA administrative records.</p>
+    <div class="fill"><b>What is being done.</b> For the drafting team to complete.</div>
+  </section>
+
+  <section class="pad">
+    <h2><small>FOR THE GOAL CHAPTERS</small>The one figure held</h2>
+    <div class="goal"><img src="../../sdg/8.png" alt="Goal 8: Decent work and economic growth"><h3>Goal 8 · Decent work and economic growth</h3>
+      <p style="margin:0">In the West Bank, unemployment among refugees is 29.2 per cent, against 28.6 per cent among non-refugees.</p>
+      <div class="bars">
+        <div class="bar"><span>Refugees</span><div class="tr"><i style="--c:var(--g8);width:29.2%"></i></div><b>29.2%</b></div>
+        <div class="bar"><span>Non-refugees</span><div class="tr"><i style="--c:var(--host);width:28.6%"></i></div><b>28.6%</b></div>
+      </div>
+      <p class="note">Indicator 8.5.2, West Bank only. Source: Palestinian Central Bureau of Statistics, World Refugee Day 2026, page 2. Bars are drawn on a 0 to 100 per cent scale.</p>
+    </div>
+    <p class="warn">This figure does not cover the Gaza Strip and must not be presented as a figure for the State of Palestine as a whole.</p>
+    <div class="fill" style="margin-top:14px"><b>Other goals.</b> The Bureau can add indicators by refugee status from the Labour Force Survey and the Multiple Indicator Cluster Survey, for example on education, health, water and sanitation.</div>
+  </section>
+
+  <section class="pad">
+    <h2><small>A GOOD-PRACTICE BOX</small>Refugee status as a standard survey variable</h2>
+    <div class="box"><b>Refugee status in every main survey</b>The Palestinian Central Bureau of Statistics records refugee status in its Labour Force Survey and Multiple Indicator Cluster Survey and publishes results for refugees and non-refugees side by side. Because the variable is part of the regular survey programme, indicators on work, health and education can be produced for refugees without a separate survey.</div>
+  </section>
+
+  <section class="pad">
+    <h2><small>FOR THE STATISTICAL ANNEX</small>Row held</h2>
+    <div class="tw"><table>
+      <tr><th>Indicator</th><th>Refugees</th><th>Non-refugees</th><th>Coverage</th><th>Source</th></tr>
+      <tr><td>8.5.2 Unemployment rate</td><td class="n">29.2%</td><td class="n">28.6%</td><td>West Bank only</td><td>PCBS, World Refugee Day 2026, page 2</td></tr>
+    </table></div>
+  </section>
+
+  <section class="pad">
+    <h2><small>ABOUT THIS MOCK-UP</small>What it is and is not</h2>
+    <p>We hold one published figure and seven examples of statistical work reported by the Bureau, so this page is mostly structure. It follows the sections the UN's reporting guidelines recommend. It is not laid out like the State of Palestine's previous review, from 2018, because the UN site did not serve that report to us.</p>
+    <p>The internationally recommended questions for identifying refugees were designed around flight and border crossing. How they apply to Palestine refugees, whose status is registered and inherited, needs discussion with the Bureau before any recommendation is made.</p>
+    <footer>Sources: <a href="https://pcbs.gov.ps/media/l32ajxsb/worldrefugeedayinfograph2026e.pdf">PCBS, World Refugee Day 2026</a>; <a href="../../#gain/PSE">State of Palestine in the EGRISS portal</a>. The goal icon is the United Nations Sustainable Development Goals icon, used unaltered for information.</footer>
+  </section>
+</div>
+</body>
+</html>
