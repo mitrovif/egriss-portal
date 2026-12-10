@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Displacement chapter mock-up</title>
+<meta name="description" content="A mock-up of a chapter on refugees, internally displaced and stateless people for a national SDG report or Voluntary National Review, using Zambia's 2025 Forced Displacement Survey as the worked example. It reads top to bottom like a report section: key figures, who is covered, indicator charts comparing refugees with the host community, data gaps, a statistical annex and notes for adapting it to another country.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one report column with the SDG visual identity: goal icons and colours lead each indicator block, the 17-colour strip frames the chapter */
+  --paper:#f6f7f9; --sheet:#ffffff; --ink:#14213a; --soft:#4b5872; --rule:#d9dee7;
+  --disp:#0f7f86; --host:#8a93a6; --flag:#b4541a; --flagbg:#fdf1e7; --tint:#eef4f5;
+  --display:"Oswald","Arial Narrow",Arial,sans-serif; --body:"Roboto","Helvetica Neue",Arial,sans-serif; --mono:"Roboto Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --paper:#0d1424; --sheet:#141d33; --ink:#e9eef7; --soft:#a9b4c9; --rule:#2a3653;
+  --disp:#4fc6cc; --host:#8b97b0; --flag:#f0a469; --flagbg:#2c2118; --tint:#17263a; } }
+:root[data-theme="dark"]{ color-scheme:dark;
+  --paper:#0d1424; --sheet:#141d33; --ink:#e9eef7; --soft:#a9b4c9; --rule:#2a3653;
+  --disp:#4fc6cc; --host:#8b97b0; --flag:#f0a469; --flagbg:#2c2118; --tint:#17263a; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body)}
+.sheet{max-width:860px;margin:0 auto;background:var(--sheet);padding:0 0 56px;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.pad{padding-left:clamp(16px,5vw,52px);padding-right:clamp(16px,5vw,52px)}
+.mock{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--flagbg);color:var(--flag);border-bottom:1px solid var(--rule);padding:10px clamp(16px,5vw,52px);font:500 12.5px/1.4 var(--mono);letter-spacing:.03em}
+.mock b{font-weight:500;text-transform:uppercase;letter-spacing:.1em;border:1px solid currentColor;border-radius:2px;padding:1px 7px}
+header{padding-top:40px;padding-bottom:28px;border-bottom:3px solid var(--ink)}
+.kicker{font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--disp);margin:0 0 10px}
+h1{font:700 clamp(28px,4.6vw,40px)/1.12 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.dek{font-size:18px;color:var(--soft);max-width:62ch;margin:14px 0 0}
+h2{font:700 22px/1.2 var(--display);margin:0 0 4px;text-wrap:balance}
+h2 small{display:block;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+section{padding-top:36px}
+p{margin:10px 0;max-width:66ch}
+.todo{background:var(--tint);border-left:3px solid var(--disp);padding:8px 12px;color:var(--soft);font-size:15px;max-width:66ch}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:18px}
+.tile{background:var(--sheet);padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile b{font:700 30px/1 var(--display);font-variant-numeric:tabular-nums}
+.tile span{font-size:13.5px;line-height:1.35;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13.5px;color:var(--soft);margin:14px 0 6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.goal{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}
+.goal h3{font:600 15px/1.3 var(--display);margin:0 0 2px;display:flex;gap:10px;align-items:center}
+.chip{font:500 11.5px var(--mono);color:#fff;border-radius:2px;padding:2px 7px;letter-spacing:.04em;white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:8px 18px;align-items:center;padding:12px 0 4px}
+.row .nm{font-size:15px;line-height:1.3}.row .nm code{font:400 12px var(--mono);color:var(--soft);display:block}
+.track{position:relative;height:44px}
+.track::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--rule)}
+.track .seg{position:absolute;top:19px;height:6px;background:color-mix(in srgb,var(--disp) 28%,transparent);border-radius:3px}
+.track .pt{position:absolute;top:13px;width:18px;height:18px;border-radius:50%;margin-left:-9px;border:2px solid var(--sheet)}
+.track .pt.d{background:var(--disp)}.track .pt.h{background:var(--host)}
+.track .v{position:absolute;font:600 13px var(--body);font-variant-numeric:tabular-nums;transform:translateX(-50%);white-space:nowrap}
+.track .v.d{top:-6px;color:var(--disp)}.track .v.h{top:31px;color:var(--soft)}
+.axis{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:18px;font:400 11px var(--mono);color:var(--soft)}
+.axis div{display:flex;justify-content:space-between}
+.note{font-size:13.5px;color:var(--soft);margin:2px 0 0;max-width:70ch}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.read div{border-top:3px solid var(--disp);padding-top:10px;font-size:15px;line-height:1.45}
+.read b{display:block;font:600 15px var(--display);margin-bottom:4px}
+.tw{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font:500 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+.st{font:500 11.5px var(--mono);border-radius:2px;padding:2px 7px;white-space:nowrap}
+.st.y{background:var(--tint);color:var(--disp)}.st.n{background:var(--flagbg);color:var(--flag)}
+.adapt{background:var(--tint);border:1px solid var(--rule);padding:18px 20px;margin-top:14px}
+.adapt ol{margin:8px 0 0;padding-left:20px}.adapt li{margin:4px 0;max-width:66ch}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--soft)}
+a{color:var(--disp)}a:focus-visible{outline:2px solid var(--disp);outline-offset:2px}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.read{grid-template-columns:minmax(0,1fr)}.row,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}.sheet{border:0}}
+@media print{body{background:#fff}.sheet{border:0;max-width:none}.mock{position:static}}
+.strip{display:flex;height:8px}.strip i{flex:1}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+header img.wheel{width:104px;height:104px}
+h1,h2{text-transform:uppercase;letter-spacing:.01em}
+h1{font-weight:700}
+.goal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 18px;border-top:4px solid var(--gc)}
+.goal>img{width:72px;height:72px;grid-row:1 / span 6;align-self:start;margin-top:2px}
+.goal h3{font:600 17px/1.2 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--gc)}
+.goal .row{grid-column:2}
+.goal .track .pt.d{background:var(--gc)}.goal .track .v.d{color:var(--gc)}
+.goal .track .seg{background:color-mix(in srgb,var(--gc) 30%,transparent)}
+.legend i.any{background:conic-gradient(#e5243b,#dda63a,#4c9f38,#c5192d,#ff3a21,#26bde2,#fcc30b,#a21942,#fd6925,#dd1367,#fd9d24,#bf8b2e,#3f7e44,#0a97d9,#56c02b,#00689d,#19486a,#e5243b)}
+td .gi{width:22px;height:22px;vertical-align:-6px;margin-right:8px}
+.tile{border-top:4px solid var(--tc,var(--disp))}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .goal h3, :root:not([data-theme="light"]) .goal .track .v.d{color:color-mix(in srgb,var(--gc) 62%,#fff)} }
+:root[data-theme="dark"] .goal h3,:root[data-theme="dark"] .goal .track .v.d{color:color-mix(in srgb,var(--gc) 62%,#fff)}
+@media (max-width:640px){header{grid-template-columns:minmax(0,1fr)}header img.wheel{width:72px;height:72px}.goal{grid-template-columns:52px minmax(0,1fr);gap:4px 12px}.goal>img{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="strip" aria-hidden="true"><i style="background:#e5243b"></i><i style="background:#dda63a"></i><i style="background:#4c9f38"></i><i style="background:#c5192d"></i><i style="background:#ff3a21"></i><i style="background:#26bde2"></i><i style="background:#fcc30b"></i><i style="background:#a21942"></i><i style="background:#fd6925"></i><i style="background:#dd1367"></i><i style="background:#fd9d24"></i><i style="background:#bf8b2e"></i><i style="background:#3f7e44"></i><i style="background:#0a97d9"></i><i style="background:#56c02b"></i><i style="background:#00689d"></i><i style="background:#19486a"></i></div>
+  <div class="mock"><b>Mock-up</b><span>Worked example with Zambia. Figures are provisional and not approved by the Zambia Statistics Agency. Text in shaded boxes is for the country to complete.</span></div>
+
+  <header class="pad">
+    <div><p class="kicker">Chapter for a national SDG report or Voluntary National Review</p>
+    <h1>Refugees, internally displaced and stateless people in the SDGs: Zambia</h1>
+    <p class="dek">How people forced to flee, and the communities that host them, are doing on the Sustainable Development Goals, measured with the same indicators as everyone else.</p></div>
+    <img class="wheel" src="../../sdg/wheel.png" alt="Sustainable Development Goals colour wheel">
+  </header>
+
+  <section class="pad">
+    <h2><small>Key figures</small>At a glance</h2>
+    <div class="tiles">
+      <div class="tile" style="--tc:#19486a"><b>96,131</b><span>refugees and asylum-seekers hosted, end of 2025</span></div>
+      <div class="tile" style="--tc:#dd1367"><b>6</b><span>SDG indicators measured for refugees and their hosts</span></div>
+      <div class="tile" style="--tc:#26bde2"><b>5 of 6</b><span>indicators on which the host community is behind refugees</span></div>
+      <div class="tile" style="--tc:#dda63a"><b>76%</b><span>food insecure, in both groups</span></div>
+    </div>
+  </section>
+
+  <section class="pad">
+    <h2><small>Leaving no one behind</small>Who is covered and how they are identified</h2>
+    <p>Zambia hosts about 96,000 refugees and asylum-seekers. No internally displaced or stateless people are recorded in international figures for Zambia at the end of 2025.</p>
+    <p>The figures in this chapter come from the Forced Displacement Survey carried out in 2025. It interviewed refugees and households in the surrounding communities with one questionnaire, so the two groups can be compared indicator by indicator. "Host community" here means the communities around refugee settlements, not Zambia as a whole.</p>
+    <p class="todo">For the country to complete: policies and programmes for refugees and host areas, and how refugees took part in preparing this report.</p>
+  </section>
+
+  <section class="pad">
+    <h2><small>Progress on goals and targets</small>Refugees and the host community, indicator by indicator</h2>
+    <div class="legend"><span><i class="any"></i>Refugees, in the colour of the goal</span><span><i style="background:var(--host)"></i>Host community</span><span>Scale: 0 to 100 per cent of people in each group</span></div>
+
+    <div class="goal" style="--gc:#dda63a"><img src="../../sdg/2.png" alt="Goal 2: Zero hunger"><h3>Goal 2 · Zero hunger</h3>
+      <div class="row"><div class="nm">Food insecurity<code>2.1.2 · higher is worse</code></div><div class="track"><span class="seg" style="left:76%;width:0%"></span><span class="pt h" style="left:76%"></span><span class="pt d" style="left:76%"></span><span class="v d" style="left:76%">76%</span><span class="v h" style="left:76%">76%</span></div></div></div>
+
+    <div class="goal" style="--gc:#c5192d"><img src="../../sdg/4.png" alt="Goal 4: Quality education"><h3>Goal 4 · Quality education</h3>
+      <div class="row"><div class="nm">School attendance, ages 6 to 17<code>4.1.2</code></div><div class="track"><span class="seg" style="left:81%;width:7%"></span><span class="pt h" style="left:81%"></span><span class="pt d" style="left:88%"></span><span class="v d" style="left:88%">88%</span><span class="v h" style="left:81%">81%</span></div></div></div>
+
+    <div class="goal" style="--gc:#26bde2"><img src="../../sdg/6.png" alt="Goal 6: Clean water and sanitation"><h3>Goal 6 · Clean water and sanitation</h3>
+      <div class="row"><div class="nm">Improved drinking water source<code>6.1.1</code></div><div class="track"><span class="seg" style="left:75%;width:23%"></span><span class="pt h" style="left:75%"></span><span class="pt d" style="left:98%"></span><span class="v d" style="left:98%">98%</span><span class="v h" style="left:75%">75%</span></div></div>
+      <div class="row"><div class="nm">Improved sanitation facility<code>6.2.1</code></div><div class="track"><span class="seg" style="left:29%;width:46%"></span><span class="pt h" style="left:29%"></span><span class="pt d" style="left:75%"></span><span class="v d" style="left:75%">75%</span><span class="v h" style="left:29%">29%</span></div></div></div>
+
+    <div class="goal" style="--gc:#fcc30b"><img src="../../sdg/7.png" alt="Goal 7: Affordable and clean energy"><h3>Goal 7 · Affordable and clean energy</h3>
+      <div class="row"><div class="nm">Access to electricity<code>7.1.1</code></div><div class="track"><span class="seg" style="left:13%;width:11%"></span><span class="pt h" style="left:13%"></span><span class="pt d" style="left:24%"></span><span class="v d" style="left:24%">24%</span><span class="v h" style="left:13%">13%</span></div></div></div>
+
+    <div class="goal" style="--gc:#00689d"><img src="../../sdg/16.png" alt="Goal 16: Peace, justice and strong institutions"><h3>Goal 16 · Peace, justice and strong institutions</h3>
+      <div class="row"><div class="nm">Birth registration, children under 5<code>16.9.1</code></div><div class="track"><span class="seg" style="left:24%;width:48%"></span><span class="pt h" style="left:24%"></span><span class="pt d" style="left:72%"></span><span class="v d" style="left:72%">72%</span><span class="v h" style="left:24%">24%</span></div></div></div>
+
+    <div class="axis" style="margin-top:8px"><div></div><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+    <p class="note">Source: Forced Displacement Survey, Zambia, 2025, calculated with survey weights. Definitions are in the statistical annex below.</p>
+  </section>
+
+  <section class="pad">
+    <h2><small>Analysis</small>What the figures say</h2>
+    <div class="read">
+      <div><b>Host areas are further behind</b>On water, sanitation, electricity, schooling and birth registration, the communities around settlements score below the refugees they host.</div>
+      <div><b>Hunger is shared</b>Three in four people are food insecure, among refugees and hosts alike.</div>
+      <div><b>Energy is the widest shortfall</b>Fewer than one in four refugees, and about one in eight hosts, has electricity.</div>
+    </div>
+    <p>Together these results support planning for the whole area around a settlement, not for refugees alone.</p>
+  </section>
+
+  <section class="pad">
+    <h2><small>Data</small>What is measured and what is missing</h2>
+    <p>Twelve indicators are tracked for displaced people across countries in the EGRISS portal. Zambia has six of them.</p>
+    <div class="tw"><table>
+      <tr><th>Indicator</th><th>What it measures</th><th>For refugees in Zambia</th></tr>
+      <tr><td><img class="gi" src="../../sdg/1.png" alt="">1.4.2</td><td>Secure tenure</td><td><span class="st n">Not measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/2.png" alt="">2.1.2</td><td>Food insecurity</td><td><span class="st y">Measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/2.png" alt="">2.2.1</td><td>Child stunting, under 5</td><td><span class="st n">Not measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/4.png" alt="">4.1.2</td><td>School attendance, ages 6 to 17</td><td><span class="st y">Measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/6.png" alt="">6.1.1</td><td>Drinking water</td><td><span class="st y">Measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/6.png" alt="">6.2.1</td><td>Sanitation</td><td><span class="st y">Measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/7.png" alt="">7.1.1</td><td>Access to electricity</td><td><span class="st y">Measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/8.png" alt="">8.5.2</td><td>Unemployment rate</td><td><span class="st n">Not measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/10.png" alt="">10.3.1</td><td>Discrimination</td><td><span class="st n">Not measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/11.png" alt="">11.1.1</td><td>Overcrowding</td><td><span class="st n">Not measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/16.png" alt="">16.1.4</td><td>Feeling safe</td><td><span class="st n">Not measured</span></td></tr>
+      <tr><td><img class="gi" src="../../sdg/16.png" alt="">16.9.1</td><td>Birth registration, under 5</td><td><span class="st y">Measured</span></td></tr>
+    </table></div>
+    <p class="note">"Not measured" means no value is held in the portal. The survey may contain the questions; that has not been checked.</p>
+    <p class="todo">For the country to complete: the commitment on data, for example adding questions that identify refugees to the next national household survey, so these indicators come from the national statistical system and can be set against national averages.</p>
+  </section>
+
+  <section class="pad">
+    <h2><small>Statistical annex</small>Indicator values</h2>
+    <div class="tw"><table>
+      <tr><th>Indicator</th><th>Refugees</th><th>Host community</th><th>National</th><th>Definition used</th></tr>
+      <tr><td><img class="gi" src="../../sdg/2.png" alt="">2.1.2 Food insecurity</td><td class="n">76%</td><td class="n">76%</td><td class="n">to add</td><td>The survey's own measure, not the Food Insecurity Experience Scale</td></tr>
+      <tr><td><img class="gi" src="../../sdg/4.png" alt="">4.1.2 School attendance, 6 to 17</td><td class="n">88%</td><td class="n">81%</td><td class="n">to add</td><td>Attendance, not the official completion rate</td></tr>
+      <tr><td><img class="gi" src="../../sdg/6.png" alt="">6.1.1 Drinking water</td><td class="n">98%</td><td class="n">75%</td><td class="n">to add</td><td>Improved source; the basic proxy for safely managed water</td></tr>
+      <tr><td><img class="gi" src="../../sdg/6.png" alt="">6.2.1 Sanitation</td><td class="n">75%</td><td class="n">29%</td><td class="n">to add</td><td>Improved facility; the basic proxy for safely managed sanitation</td></tr>
+      <tr><td><img class="gi" src="../../sdg/7.png" alt="">7.1.1 Electricity</td><td class="n">24%</td><td class="n">13%</td><td class="n">to add</td><td>Household has electricity</td></tr>
+      <tr><td><img class="gi" src="../../sdg/16.png" alt="">16.9.1 Birth registration, under 5</td><td class="n">72%</td><td class="n">24%</td><td class="n">to add</td><td>Birth registered with a civil authority</td></tr>
+    </table></div>
+    <p class="note">All values: Forced Displacement Survey, Zambia, 2025. School attendance and birth registration were calculated for this mock-up and are not in the published values. Sanitation recalculates one point higher (76% and 30%).</p>
+  </section>
+
+  <section class="pad">
+    <h2><small>About this mock-up</small>Using it for another country or another report</h2>
+    <div class="adapt">
+      <p style="margin-top:0">The chapter follows the outline the UN recommends for Voluntary National Reviews, so each block can also be lifted on its own.</p>
+      <ol>
+        <li><b>Key figures</b> go to the highlights or main messages.</li>
+        <li><b>Who is covered</b> goes to the section on leaving no one behind.</li>
+        <li><b>The indicator charts</b> go to the goal chapters, one goal at a time.</li>
+        <li><b>What is measured and missing</b> goes to means of implementation, with the data commitment.</li>
+        <li><b>The table of values</b> goes to the statistical annex, with the national column filled.</li>
+      </ol>
+      <p>For another country, replace the six indicator rows, the four key figures and the comparison group. Where a country has internally displaced or stateless people, add them as further groups on the same charts.</p>
+    </div>
+    <footer>
+      Prepared with the EGRISS portal, <a href="../../#sdg/ZMB">Zambia page</a>. Survey documentation: <a href="https://data.unhcr.org/en/documents/details/119726">data.unhcr.org/en/documents/details/119726</a>. Population figure: UNHCR, end of 2025. Goal icons and the colour wheel are the United Nations Sustainable Development Goals visual identity, used here for information and unaltered.
+    </footer>
+  </section>
+</div>
+</body>
+</html>

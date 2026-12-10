@@ -1,2 +1,65 @@
-{"year": 2027, "forum": "High-level Political Forum, 6 to 15 July 2027", "source": "https://hlpf.un.org/2027", "read": "2026-12-10",
- "countries": {"AND":"Andorra","ATG":"Antigua and Barbuda","AZE":"Azerbaijan","BLZ":"Belize","BIH":"Bosnia and Herzegovina","BWA":"Botswana","BRN":"Brunei Darussalam","KHM":"Cambodia","CAN":"Canada","CAF":"Central African Republic","CIV":"Côte d'Ivoire","HRV":"Croatia","GNQ":"Equatorial Guinea","ERI":"Eritrea","SWZ":"Eswatini","FJI":"Fiji","HTI":"Haiti","HND":"Honduras","KEN":"Kenya","LAO":"Lao People's Democratic Republic","LUX":"Luxembourg","MNE":"Montenegro","NAM":"Namibia","NLD":"Netherlands","PAN":"Panama","KOR":"Republic of Korea","ROU":"Romania","VCT":"Saint Vincent and the Grenadines","ZAF":"South Africa","ESP":"Spain","LKA":"Sri Lanka","PSE":"State of Palestine","TJK":"Tajikistan","TLS":"Timor-Leste","TGO":"Togo","TKM":"Turkmenistan","TUV":"Tuvalu","UGA":"Uganda","URY":"Uruguay","UZB":"Uzbekistan","VUT":"Vanuatu","ZMB":"Zambia","ZWE":"Zimbabwe"}}
+{
+ "year": 2027,
+ "forum": "High-level Political Forum, 6 to 15 July 2027",
+ "source": "https://hlpf.un.org/2027",
+ "read": "2026-12-10",
+ "countries": {
+  "AND": "Andorra",
+  "ATG": "Antigua and Barbuda",
+  "AZE": "Azerbaijan",
+  "BLZ": "Belize",
+  "BIH": "Bosnia and Herzegovina",
+  "BWA": "Botswana",
+  "BRN": "Brunei Darussalam",
+  "KHM": "Cambodia",
+  "CAN": "Canada",
+  "CAF": "Central African Republic",
+  "CIV": "Côte d'Ivoire",
+  "HRV": "Croatia",
+  "GNQ": "Equatorial Guinea",
+  "ERI": "Eritrea",
+  "SWZ": "Eswatini",
+  "FJI": "Fiji",
+  "HTI": "Haiti",
+  "HND": "Honduras",
+  "KEN": "Kenya",
+  "LAO": "Lao People's Democratic Republic",
+  "LUX": "Luxembourg",
+  "MNE": "Montenegro",
+  "NAM": "Namibia",
+  "NLD": "Netherlands",
+  "PAN": "Panama",
+  "KOR": "Republic of Korea",
+  "ROU": "Romania",
+  "VCT": "Saint Vincent and the Grenadines",
+  "ZAF": "South Africa",
+  "ESP": "Spain",
+  "LKA": "Sri Lanka",
+  "PSE": "State of Palestine",
+  "TJK": "Tajikistan",
+  "TLS": "Timor-Leste",
+  "TGO": "Togo",
+  "TKM": "Turkmenistan",
+  "TUV": "Tuvalu",
+  "UGA": "Uganda",
+  "URY": "Uruguay",
+  "UZB": "Uzbekistan",
+  "VUT": "Vanuatu",
+  "ZMB": "Zambia",
+  "ZWE": "Zimbabwe"
+ },
+ "mock": {
+  "KEN": [
+   "vnr/kenya/",
+   "Inserts laid out like Kenya's 2024 review"
+  ],
+  "UGA": [
+   "vnr/uganda/",
+   "Inserts laid out like Uganda's 2024 review"
+  ],
+  "ZMB": [
+   "vnr/chapter/",
+   "A stand-alone chapter with the SDG visual identity"
+  ]
+ }
+}

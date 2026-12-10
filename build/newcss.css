@@ -435,3 +435,4 @@ a.exr.reg{text-decoration:none}div.exr.reg{cursor:default}div.exr.reg:hover{tran
 
 .pill.vnr{background:none;border:1px solid #e0a93b;color:#f3cf7e;cursor:help}.crow .vt{font:500 9.5px var(--mono);font-style:normal;letter-spacing:.04em;color:#f3cf7e;border:1px solid rgba(224,169,59,.55);border-radius:2px;padding:1px 4px;margin-left:6px;vertical-align:1px}
 .vnrb{border-left:3px solid #e0a93b}.vnrb .clist{max-height:260px;overflow-y:auto}
+.vnrm{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;border-left:3px solid #e0a93b}.vnrm>div{min-width:0;flex:1 1 260px}

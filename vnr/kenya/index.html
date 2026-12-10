@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenya review inserts mock-up</title>
+<meta name="description" content="A mock-up of three report pages showing how figures on refugees, the host community and stateless people could be inserted into Kenya's Voluntary National Review, laid out the way that review presents each goal: target, indicator, a short paragraph and a numbered bar chart with its source. It covers drinking water, sanitation, electricity and data disaggregation, with notes on what is not comparable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Arimo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: A4 report pages on a grey desk, following the reviewed report's own rhythm: goal banner, orange target line, blue indicator line, justified paragraph, captioned bar chart, italic source. One theme by choice: it stands in for printed pages. */
+  --desk:#6f7680; --page:#ffffff; --ink:#1f2328; --sec:#2e8b3d; --target:#e8731a; --ind:#2f6db5; --banner:#d9d9d9;
+  --b1:#5b9bd5; --b2:#ed7d31; --b3:#a5a5a5; --b4:#ffc000; --ins:#0f7f86; --insbg:#eef7f7; --flag:#8a4b12; --flagbg:#fdf1e7;
+  --head:"Archivo Narrow","Arial Narrow",Arial,sans-serif; --body:"Arimo",Arial,Helvetica,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 14.5px/1.5 var(--body)}
+.mock{background:var(--flagbg);color:var(--flag);padding:10px 16px;font-size:13.5px;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+.mock b{border:1px solid currentColor;border-radius:2px;padding:1px 7px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.key{max-width:794px;margin:14px auto 0;padding:0 16px;color:#fff;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.wrap{padding:14px 16px 40px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.page{background:var(--page);width:100%;max-width:794px;min-height:1050px;padding:34px clamp(18px,7vw,74px) 56px;position:relative;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.page::before{content:"";position:absolute;left:0;right:0;top:20px;border-top:2px dotted #7fb287}
+.pn{position:absolute;bottom:20px;right:clamp(18px,7vw,74px);font:700 12px var(--head);border:1px solid #999;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.sec{font:700 17px var(--head);color:var(--sec);margin:18px 0 12px;display:flex;gap:22px}
+.goalbar{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:start;margin-bottom:18px}
+.goalbar img{width:104px;height:104px;display:block}
+.goalbar div{background:var(--banner);border-radius:0 14px 0 14px;padding:22px 16px;font:700 15px var(--head);color:var(--ind);min-height:64px}
+.target{font:700 13.5px/1.35 var(--head);color:var(--target);margin:14px 0 8px}
+.indic{font-size:14.5px;color:var(--ind);margin:0 0 8px;line-height:1.4}
+p{margin:0 0 10px;text-align:justify;hyphens:auto}
+.nat{color:#5a6068}
+.nat small{display:block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:#8a9098;text-align:left;margin-bottom:2px}
+.ins{border-left:4px solid var(--ins);background:var(--insbg);padding:10px 14px 4px;margin:12px 0 14px}
+.ins>small{display:block;font:700 11.5px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--ins);margin-bottom:6px}
+.cap{font-style:italic;font-size:13px;margin:10px 0 6px;text-align:left}
+.src{font-style:italic;font-size:12px;margin:6px 0 10px;text-align:left}
+.chart{border:1px solid #cfcfcf;padding:14px 12px 10px;background:#fff}
+.plot{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px}
+.ylab{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:11.5px;color:#555}
+.bars{display:flex;align-items:flex-end;justify-content:space-around;gap:10px;height:190px;border-bottom:1px solid #9a9a9a;padding:0 6px}
+.bar{flex:1 1 0;max-width:86px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bar b{font:400 12px var(--body);margin-bottom:3px;font-variant-numeric:tabular-nums}
+.bar i{display:block;width:100%;background:var(--c)}
+.xl{display:flex;justify-content:space-around;gap:10px;padding:5px 6px 0;margin-left:26px}
+.xl span{flex:1 1 0;max-width:86px;text-align:center;font-size:11.5px;line-height:1.25;color:#444;min-width:0}
+.note{font-size:12.5px;color:var(--flag);background:var(--flagbg);padding:8px 12px;margin:10px 0 0;text-align:left;line-height:1.45}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0;font-variant-numeric:tabular-nums}
+th{background:#bfbfbf;text-align:center;padding:5px 8px;border:1px solid #8c8c8c;font-weight:700}
+td{padding:5px 8px;border:1px solid #8c8c8c}td.n{text-align:center}
+.about{background:var(--page);max-width:794px;width:100%;padding:22px clamp(18px,7vw,74px);box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.about h2{font:700 18px var(--head);margin:0 0 8px}.about li{margin:4px 0}.about p{text-align:left}
+a{color:var(--ind)}a:focus-visible{outline:2px solid var(--ind);outline-offset:2px}
+@media (max-width:560px){.goalbar{grid-template-columns:72px minmax(0,1fr)}.goalbar img{width:72px;height:72px}.goalbar div{padding:12px}.page{min-height:0}p{text-align:left}}
+</style>
+</head>
+<body>
+<div class="mock"><b>Mock-up</b><span>Prepared by the EGRISS Secretariat to show how displacement figures could sit in Kenya's next review. Not a government document. Figures are provisional and not confirmed by the Kenya National Bureau of Statistics.</span></div>
+<div class="key"><span><i style="background:#d7dadd"></i>Grey text: what Kenya's 2024 review reported for the country, paraphrased</span><span><i style="background:#0f7f86"></i>Teal blocks: text and figures proposed for insertion</span></div>
+
+<div class="wrap">
+
+<div class="page">
+  <div class="sec"><span>4.1</span><span>Progress of the Goals</span></div>
+  <div class="goalbar"><img src="../../sdg/6.png" alt="Goal 6: Clean water and sanitation"><div>Goal 6: Ensure availability and sustainable management of water and sanitation for all</div></div>
+
+  <div class="target">Target 6.1: By 2030, achieve universal and equitable access to safe and affordable drinking water for all</div>
+  <div class="indic">Indicator 6.1.1: Proportion of population using safely managed drinking water services</div>
+  <p class="nat"><small>National text, from the 2024 review</small>The share of the population using at least basic drinking water rose from 52.4 per cent in 2016 to 67.9 per cent in 2022, with 90.6 per cent in urban and 56.3 per cent in rural areas.</p>
+  <div class="ins"><small>Proposed insert · refugees, host community and stateless people</small>
+    <p>Among refugees in the areas surveyed, 99 per cent used an improved drinking water source in 2021, compared to 100 per cent in the surrounding host community. Among the Shona community, who were stateless until they acquired citizenship, the proportion was 92 per cent in 2024, as shown in Figure 4.A.</p>
+    <div class="cap">Figure 4.A: Population Using an Improved Drinking Water Source, by Group</div>
+    <div class="chart"><div class="plot"><div class="ylab">Percentage</div><div class="bars">
+      <div class="bar" style="--c:var(--b1)"><b>67.9</b><i style="height:67.9%"></i></div>
+      <div class="bar" style="--c:var(--b2)"><b>99.0</b><i style="height:99%"></i></div>
+      <div class="bar" style="--c:var(--b3)"><b>100.0</b><i style="height:100%"></i></div>
+      <div class="bar" style="--c:var(--b4)"><b>92.0</b><i style="height:92%"></i></div></div></div>
+      <div class="xl"><span>National, 2022</span><span>Refugees, 2021</span><span>Host community, 2021</span><span>Shona community, 2024</span></div></div>
+    <div class="src">Source: Kenya's 2024 Voluntary National Review (national); World Bank and UNHCR (2021), Refugee and Host Household Survey; UNHCR (2024), Socioeconomic Study of the Shona Community</div>
+  </div>
+
+  <div class="target">Target 6.2: By 2030, achieve access to adequate and equitable sanitation and hygiene for all</div>
+  <div class="indic">Indicator 6.2.1: Proportion of population using (a) safely managed sanitation services and (b) a hand-washing facility with soap and water</div>
+  <p class="nat"><small>National text, from the 2024 review</small>The share of the population using safe basic sanitation services improved from 30.5 per cent in 2016 to 40.9 per cent in 2022.</p>
+  <div class="ins"><small>Proposed insert</small>
+    <p>Use of an improved sanitation facility stood at 97 per cent among refugees and 94 per cent in the host community in the areas surveyed in 2021, and at 92 per cent among the Shona community in 2024.</p>
+  </div>
+  <div class="note">Not comparable as they stand. The national figures are "at least basic" services; the refugee, host and Shona figures are "improved source" and "improved facility", which count more types of water point and latrine, and they cover only the areas surveyed. The gap to the national figure is too large to publish without the statistics bureau recalculating both on one definition.</div>
+  <div class="pn">1</div>
+</div>
+
+<div class="page">
+  <div class="goalbar" style="margin-top:22px"><img src="../../sdg/7.png" alt="Goal 7: Affordable and clean energy"><div>Goal 7: Ensure access to affordable, reliable, sustainable and modern energy for all</div></div>
+  <div class="target">Target 7.1: By 2030, ensure universal access to affordable, reliable and modern energy services</div>
+  <div class="indic">Indicator 7.1.1: Proportion of population with access to electricity (grid and solar systems)</div>
+  <p class="nat"><small>National text, from the 2024 review</small>The share of households with access to electricity, on-grid and off-grid, rose from 69.8 per cent in 2019 to 75 per cent in 2022 and 2023.</p>
+  <div class="ins"><small>Proposed insert · refugees, host community and stateless people</small>
+    <p>Electricity was the main source of lighting for 99 per cent of refugees and 98 per cent of the host community in the areas surveyed in 2021, and for 97 per cent of the Shona community in 2024, as presented in Figure 4.B.</p>
+    <div class="cap">Figure 4.B: Access to Electricity, by Group</div>
+    <div class="chart"><div class="plot"><div class="ylab">Percentage</div><div class="bars">
+      <div class="bar" style="--c:var(--b1)"><b>75.0</b><i style="height:75%"></i></div>
+      <div class="bar" style="--c:var(--b2)"><b>99.0</b><i style="height:99%"></i></div>
+      <div class="bar" style="--c:var(--b3)"><b>98.0</b><i style="height:98%"></i></div>
+      <div class="bar" style="--c:var(--b4)"><b>97.0</b><i style="height:97%"></i></div></div></div>
+      <div class="xl"><span>National households, 2022</span><span>Refugees, 2021</span><span>Host community, 2021</span><span>Shona community, 2024</span></div></div>
+    <div class="src">Source: Kenya's 2024 Voluntary National Review (national); World Bank and UNHCR (2021), Refugee and Host Household Survey; UNHCR (2024), Socioeconomic Study of the Shona Community</div>
+  </div>
+  <div class="note">Check before use. The refugee and host figure measures electricity as the main source of lighting and reproduces only without survey weights. A value of 99 per cent for refugees, above the national 75 per cent, needs confirming with the survey team.</div>
+
+  <div class="goalbar" style="margin-top:26px"><img src="../../sdg/17.png" alt="Goal 17: Partnerships for the goals"><div>Goal 17: Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development</div></div>
+  <div class="target">Target 17.18: By 2020, enhance capacity-building support to increase significantly the availability of high-quality, timely and reliable data disaggregated by income, gender, age, race, ethnicity, migratory status, disability, geographic location and other characteristics relevant in national contexts</div>
+  <div class="ins"><small>Proposed insert · data on refugees, internally displaced and stateless people</small>
+    <p>Kenya includes refugee camps in the sample of the Kenya Integrated Household Budget Survey. The 2025/26 round asks whether a person ever had to flee their home, whether they crossed an international border and whether they applied for international protection, in line with international recommendations on refugee and internally displaced persons statistics. Table 4.A shows which national sources identify each group.</p>
+    <div class="cap">Table 4.A: National Data Sources that Identify Refugees, Internally Displaced and Stateless Persons</div>
+    <table>
+      <tr><th>Source</th><th>Refugees</th><th>Internally displaced</th><th>Stateless</th></tr>
+      <tr><td>Integrated Household Budget Survey 2025/26</td><td class="n">Yes</td><td class="n">Yes</td><td class="n">to confirm</td></tr>
+      <tr><td>Economic Survey (registered refugees, annual)</td><td class="n">Yes</td><td class="n">No</td><td class="n">No</td></tr>
+      <tr><td>Mini Demographic and Health Survey 2025</td><td class="n">Yes</td><td class="n">Yes</td><td class="n">Yes</td></tr>
+      <tr><td>Population and Housing Census 2019</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+    </table>
+    <div class="src">Source: KNBS; GAIN Survey 2021 to 2025; EGRISS comparison of questionnaires</div>
+  </div>
+  <div class="note">The 2019 census row means it asked none of the recommended identification questions; it did ask citizenship. The survey rows come from what Kenya reported to the GAIN survey and need confirming with the statistics bureau.</div>
+  <div class="pn">2</div>
+</div>
+
+<div class="about">
+  <h2>How this fits Kenya's review</h2>
+  <p>Kenya's 2024 review reports goal by goal, then target, then indicator, each with a short paragraph and often a numbered bar chart with its source. It already reports one displacement indicator this way: 10.7.4, refugees by country of origin, with a table.</p>
+  <ul>
+    <li>Each teal block is written as one more paragraph under the same indicator heading, in the review's own phrasing ("per cent", figure references).</li>
+    <li>Charts follow the review's style: clustered bars with data labels, a caption above and an italic source line below. Figure and table numbers are placeholders.</li>
+    <li>The national sentences are paraphrased from the 2024 review so the inserts can be read in context. The 2027 review would carry its own updated text.</li>
+    <li>No government emblem, cover or flag device is reproduced.</li>
+  </ul>
+  <p>Sources: <a href="https://hlpf.un.org/countries/kenya/voluntary-national-reviews-2024">Kenya's 2024 Voluntary National Review</a>; <a href="https://data.unhcr.org/en/documents/details/85273">World Bank and UNHCR household survey</a>; <a href="https://data.unhcr.org/en/documents/details/111718">Shona socioeconomic study, 2024</a>; <a href="../../#sdg/KEN">Kenya in the EGRISS portal</a>. Goal icons are the United Nations Sustainable Development Goals icons, used unaltered for information.</p>
+</div>
+
+</div>
+</body>
+</html>

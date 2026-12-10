@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uganda review inserts mock-up</title>
+<meta name="description" content="A mock-up showing how published figures on refugees could be inserted into Uganda's Voluntary National Review, laid out the way that review presents its key highlights and its section on the refugee response.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: A4 report pages on a grey desk, following the reviewed report's own rhythm: a text column with a sidebar of large coloured figures, then a chapter page in two columns. One theme by choice: it stands in for printed pages. */
+  --desk:#6f7680; --page:#ffffff; --ink:#2b2f36; --blue:#1d8fd1; --ins:#0f7f86; --insbg:#eef7f7; --flag:#8a4b12; --flagbg:#fdf1e7; --dot:#b9c0c9;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif; --num:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:300 15px/1.62 var(--body)}
+.mock{background:var(--flagbg);color:var(--flag);padding:10px 16px;font-weight:400;font-size:13.5px;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+.mock b{border:1px solid currentColor;border-radius:2px;padding:1px 7px;text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600}
+.key{max-width:794px;margin:14px auto 0;padding:0 16px;color:#fff;font-weight:400;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.wrap{padding:14px 16px 40px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.page{background:var(--page);width:100%;max-width:794px;min-height:1040px;padding:56px clamp(18px,8vw,76px) 70px;position:relative;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.foot{position:absolute;bottom:26px;left:clamp(18px,8vw,76px);right:clamp(18px,8vw,76px);display:flex;gap:18px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:#555}
+.foot b{font-weight:600;color:var(--ink)}
+.hl{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:34px}
+p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.nat{color:#6a7079}
+.nat small,.ins>small{display:block;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;text-align:left}
+.nat small{color:#8a9098}
+.ins{border-left:4px solid var(--ins);background:var(--insbg);padding:12px 14px 2px;margin:0 0 16px}
+.ins>small{color:var(--ins)}
+.side{display:flex;flex-direction:column}
+.stat{padding:12px 0 14px;border-bottom:2px dotted var(--dot);color:var(--c)}
+.stat:last-child{border-bottom:0}
+.stat em{display:block;font:italic 500 11px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase}
+.stat b{display:block;font:700 46px/1 var(--num);margin-top:4px;font-variant-numeric:tabular-nums}
+.stat b sup{font-size:.55em;font-weight:600;vertical-align:.45em;margin-left:2px}
+.stat .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.stat .two b{font-size:32px}
+.stat .two span{display:block;font:600 11px var(--body);letter-spacing:.04em;text-transform:uppercase}
+.stat u{display:block;text-decoration:none;font:italic 500 11px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase;margin-top:4px}
+.sidehead{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ins);border-left:4px solid var(--ins);background:var(--insbg);padding:6px 8px;margin-bottom:2px}
+.chap span{display:inline-block;background:var(--blue);color:#fff;font:500 21px/1 var(--body);padding:5px 8px;letter-spacing:.02em}
+.chap h1{font:300 34px/1.15 var(--body);color:var(--blue);margin:6px 0 34px;letter-spacing:.01em;text-transform:uppercase}
+.h51{font:400 13px var(--body);color:var(--blue);letter-spacing:.03em;text-transform:uppercase;margin:0 0 8px}.h51 b{font-weight:600}
+.cols{columns:2;column-gap:30px}
+.cols .ins,.cols .nat,.cols table{break-inside:avoid}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-weight:400;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;color:var(--blue);border-bottom:1.5px solid var(--blue);padding:4px 6px 4px 0}
+td{padding:4px 6px 4px 0;border-bottom:1px solid #d9dee4;vertical-align:top}td.n{text-align:right;font-weight:600;white-space:nowrap}
+.note{font-size:12.5px;font-weight:400;color:var(--flag);background:var(--flagbg);padding:8px 12px;margin:0 0 14px;text-align:left;line-height:1.45;break-inside:avoid}
+.about{background:var(--page);max-width:794px;width:100%;padding:22px clamp(18px,8vw,76px);box-shadow:0 2px 14px rgba(0,0,0,.35);font-weight:400}
+.about h2{font:600 18px var(--body);margin:0 0 8px}.about li{margin:4px 0}.about p{text-align:left}
+a{color:#176fa3}a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:620px){.hl{grid-template-columns:minmax(0,1fr)}.cols{columns:1}.page{min-height:0}p{text-align:left}.side{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.sidehead{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="mock"><b>Mock-up</b><span>Prepared by the EGRISS Secretariat to show how published refugee figures could sit in Uganda's next review. Not a government document. Figures were read from Uganda Bureau of Statistics reports and are not confirmed by the Bureau for this use.</span></div>
+<div class="key"><span><i style="background:#d7dadd"></i>Grey text: what Uganda's 2024 review said, paraphrased</span><span><i style="background:#0f7f86"></i>Teal blocks: text and figures proposed for insertion</span></div>
+
+<div class="wrap">
+
+<div class="page">
+  <div class="hl">
+    <div>
+      <p class="nat"><small>Key highlights, from the 2024 review</small>The 2024 review reports access to safe water at 72.8 per cent in urban and 67 per cent in rural areas in 2023, and an electricity access rate of 58 per cent in 2022. It names refugees, internally displaced and stateless persons among the groups at risk of being left behind.</p>
+      <div class="ins"><small>Proposed insert · refugees in the key highlights</small>
+        <p>Uganda hosts close to two million refugees and asylum-seekers and counts them in its own statistics. The 2024 National Population and Housing Census enumerated refugees and stateless persons, and the Demographic and Health Survey and the National Household Survey include refugees in their samples.</p>
+        <p>These sources show that 98 per cent of births in refugee settlements are attended by skilled health personnel and that 91 per cent of refugee households use an improved drinking water source. School attendance among refugee children is 71 per cent, compared to 78 per cent nationally. The widest gaps are in settlements: 29 per cent of refugees use an improved sanitation facility and 4 per cent have access to electricity.</p>
+        <p>The government will continue to include refugees in national surveys so that progress for refugees and for the communities that host them can be tracked with the same indicators as for all Ugandans.</p>
+      </div>
+      <div class="note">The last sentence is a suggested commitment, not a statement of policy. The Demographic and Health Survey figures cover refugees in settlements; the National Household Survey figures cover refugee households in its sample. The two should not be read as one picture.</div>
+    </div>
+    <div class="side">
+      <div class="sidehead">Proposed sidebar · refugees</div>
+      <div class="stat" style="--c:#4c9f38"><em>Births attended by skilled health personnel, refugee settlements, 2022</em><b>98<sup>%</sup></b></div>
+      <div class="stat" style="--c:#c5192d"><em>School attendance, 2023/24</em><div class="two"><div><span>Refugees</span><b>71<sup>%</sup></b></div><div><span>National</span><b>78<sup>%</sup></b></div></div></div>
+      <div class="stat" style="--c:#1aa6cc"><em>Refugee households using an improved drinking water source, 2023/24</em><b>91<sup>%</sup></b></div>
+      <div class="stat" style="--c:#1aa6cc"><em>Improved sanitation, refugee settlements, 2022</em><b>29<sup>%</sup></b></div>
+      <div class="stat" style="--c:#e0a800"><em>Electricity access, refugee settlements, 2022</em><b>4<sup>%</sup></b><u>National rate, 2022: 58%</u></div>
+    </div>
+  </div>
+  <div class="foot"><b>xi</b><span>Mock-up in the layout of Uganda's Voluntary National Review</span></div>
+</div>
+
+<div class="page">
+  <div class="chap"><span>CHAPTER 5</span><h1>New and emerging issues</h1></div>
+  <div class="h51"><b>5.1</b> Uganda refugee response</div>
+  <div class="cols">
+    <p class="nat"><small>From the 2024 review</small>The 2024 review describes Uganda as hosting over 1.6 million refugees, the highest number in Africa, mainly from South Sudan and the Democratic Republic of the Congo. It sets out the legal framework that lets refugees settle among host communities, the pressure on health, education, water and sanitation services, and the decline in funding for the response.</p>
+    <div class="ins"><small>Proposed insert · what the data show</small>
+      <p>Refugees are now visible in Uganda's SDG data. Table 5.A brings together indicators for refugees published by the Uganda Bureau of Statistics since 2022.</p>
+      <table>
+        <tr><th>Indicator</th><th>Refugees</th><th>Year</th></tr>
+        <tr><td>3.1.2 Births attended by skilled health personnel</td><td class="n">98%</td><td>2022</td></tr>
+        <tr><td>4.1.2 School attendance</td><td class="n">71%</td><td>2023/24</td></tr>
+        <tr><td>6.1.1 Improved drinking water source</td><td class="n">91%</td><td>2023/24</td></tr>
+        <tr><td>6.2.1 Improved sanitation facility</td><td class="n">29%</td><td>2022</td></tr>
+        <tr><td>7.1.1 Access to electricity</td><td class="n">4%</td><td>2022</td></tr>
+      </table>
+      <p>Health services reach refugees well: skilled attendance at birth is close to universal. Infrastructure in settlements lags far behind, with fewer than one in three refugees using an improved sanitation facility and one in twenty-five having electricity. These gaps match the pressure on services the response has reported, and point to water, sanitation and energy in refugee-hosting districts as priorities for the next plan period.</p>
+    </div>
+    <div class="ins"><small>Proposed insert · next steps on data</small>
+      <p>Current surveys identify refugees through their documents or registered status. To capture refugees without documents and people displaced within Uganda, the government will consider adding internationally recommended identification questions to the next round of the National Household Survey.</p>
+    </div>
+    <div class="note">National values for four of the five indicators are in the same reports and should be added beside the refugee values. "Will consider" is suggested wording for Uganda to accept or change.</div>
+  </div>
+  <div class="foot"><b>62</b><span>Mock-up in the layout of Uganda's Voluntary National Review</span></div>
+</div>
+
+<div class="about">
+  <h2>How this fits Uganda's review</h2>
+  <p>Uganda's 2024 review opens with key highlights set beside a column of large coloured figures, and covers refugees in a section on the refugee response under "new and emerging issues". It describes the response in words; we found no SDG indicator values for refugees in it.</p>
+  <ul>
+    <li>The first page adds refugees to the highlights, with a sidebar of figures in the review's own style and the goal colours.</li>
+    <li>The second page adds two short blocks and a table to the refugee response section.</li>
+    <li>The grey sentences are paraphrased from the 2024 review so the inserts can be read in context. The 2027 review would carry its own updated text.</li>
+    <li>No government emblem, cover or photograph is reproduced.</li>
+  </ul>
+  <p>Sources: <a href="https://hlpf.un.org/countries/uganda/voluntary-national-reviews-2024">Uganda's 2024 Voluntary National Review</a>; <a href="https://www.ubos.org/wp-content/uploads/publications/UDHS-2022-Report.pdf">Uganda Demographic and Health Survey 2022</a>, pages 385, 388 and 390; <a href="https://www.jointdatacenter.org/wp-content/uploads/2025/08/Uganda-National-Household-Survey-Report-20232024.pdf">Uganda National Household Survey 2023/24</a>, pages 17 and 36; <a href="../../#sdg/UGA">Uganda in the EGRISS portal</a>.</p>
+</div>
+
+</div>
+</body>
+</html>
