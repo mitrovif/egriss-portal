@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honduras review inserts mock-up</title>
+<meta name="description" content="A mock-up showing how published figures on internally displaced people could be inserted into Honduras's Voluntary National Review, laid out by national commitment the way that review is, with the insert text in Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: A4 report pages on a grey desk, following the reviewed report's own rhythm: a gold commitment banner, an indented lead paragraph, two justified columns, the 17 goal colours down the right edge. One theme by choice: it stands in for printed pages. */
+  --desk:#6f7680; --page:#ffffff; --ink:#1d1f23; --gold:#d6a01e; --cyan:#35b6e6; --bar:#55595f; --ins:#0f7f86; --insbg:#eef7f7; --flag:#8a4b12; --flagbg:#fdf1e7;
+  --body:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:500 13.5px/1.5 var(--body)}
+.mock{background:var(--flagbg);color:var(--flag);padding:10px 16px;font-size:13px;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+.mock b{border:1px solid currentColor;border-radius:2px;padding:1px 7px;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;font-weight:600}
+.key{max-width:794px;margin:14px auto 0;padding:0 16px;color:#fff;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.wrap{padding:14px 16px 40px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.page{background:var(--page);width:100%;max-width:794px;min-height:1040px;padding:0 0 70px;position:relative;box-shadow:0 2px 14px rgba(0,0,0,.35);overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding:12px 26px;border-bottom:3px solid var(--bar);font:600 11px/1.1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--bar)}
+.top b{font:800 17px var(--body);letter-spacing:.04em;border-left:2px solid var(--bar);padding-left:12px}
+.goals{position:absolute;right:0;top:52px;bottom:60px;width:16px;display:flex;flex-direction:column}
+.goals i{flex:1}
+.in{padding:0 clamp(28px,9vw,72px) 0 clamp(18px,8vw,66px)}
+.banner{background:var(--gold);color:#fff;border-radius:0 14px 14px 0;padding:14px 22px 14px clamp(18px,8vw,66px);margin:34px clamp(28px,9vw,90px) 22px 0;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.banner b{display:block;font:800 18px var(--body);letter-spacing:.03em}
+.banner em{display:block;font:italic 700 15.5px/1.25 var(--body)}
+p{margin:0 0 10px;text-align:justify;hyphens:auto}
+.lead{margin:0 0 16px clamp(0px,6vw,42px)}
+.cols{columns:2;column-gap:26px}
+.cols .ins,.cols .nat,.cols .note{break-inside:avoid}
+.nat{color:#6a7079}
+.nat small,.ins>small{display:block;font:600 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;text-align:left}
+.nat small{color:#8a9098}
+.ins{border-left:4px solid var(--ins);background:var(--insbg);padding:10px 12px 2px;margin:0 0 12px}
+.ins>small{color:var(--ins)}
+.note{font-size:12px;color:var(--flag);background:var(--flagbg);padding:8px 12px;margin:0 0 12px;text-align:left;line-height:1.45}
+h2{font:800 16px var(--body);letter-spacing:.03em;margin:26px 0 4px;text-transform:uppercase}
+h2 small{display:block;font:600 12px var(--body);letter-spacing:.02em;text-transform:none;color:#555}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px;margin:8px 0;font-variant-numeric:tabular-nums}
+th{background:var(--bar);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+td{padding:6px 8px;border-bottom:1px solid #d5d8dc;vertical-align:top}td.n{text-align:right;font-weight:800;white-space:nowrap}
+.pn{position:absolute;bottom:22px;left:0;background:#d5d8dc;font:800 15px var(--body);padding:5px 14px 5px 22px;border-right:6px solid var(--bar)}
+.page::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:5px;background:var(--cyan)}
+.about{background:var(--page);max-width:794px;width:100%;padding:22px clamp(18px,8vw,66px);box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.about h3{font:800 17px var(--body);margin:0 0 8px}.about li{margin:4px 0}.about p{text-align:left}
+a{color:#176fa3}a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (max-width:620px){.cols{columns:1}.page{min-height:0}p{text-align:left}.banner{margin-right:28px}}
+</style>
+</head>
+<body>
+<div class="mock" lang="en"><b>Mock-up</b><span>Prepared by the EGRISS Secretariat to show how published figures on internally displaced people could sit in Honduras's next review. Not a government document. Figures were read from a study by the Instituto Nacional de Estadística and are not confirmed by the Institute for this use.</span></div>
+<div class="key" lang="en"><span><i style="background:#d7dadd"></i>Grey text: what the 2024 review commits to, paraphrased</span><span><i style="background:#0f7f86"></i>Teal blocks: text proposed for insertion, in Spanish</span><span><i style="background:#f5d9bf"></i>Orange notes: for us, in English</span></div>
+
+<div class="wrap">
+
+<div class="page">
+  <div class="top"><span>Informe Nacional<br>Voluntario</span><b>Honduras</b></div>
+  <div class="goals" aria-hidden="true"><i style="background:#e5243b"></i><i style="background:#dda63a"></i><i style="background:#4c9f38"></i><i style="background:#c5192d"></i><i style="background:#ff3a21"></i><i style="background:#26bde2"></i><i style="background:#fcc30b"></i><i style="background:#a21942"></i><i style="background:#fd6925"></i><i style="background:#dd1367"></i><i style="background:#fd9d24"></i><i style="background:#bf8b2e"></i><i style="background:#3f7e44"></i><i style="background:#0a97d9"></i><i style="background:#56c02b"></i><i style="background:#00689d"></i><i style="background:#19486a"></i></div>
+
+  <div class="banner"><b>COMPROMISO 2</b><em>Establecer sistemas seguros de alimentación, agua y saneamiento</em></div>
+  <div class="in">
+    <p class="lead nat"><small lang="en">From the 2024 review</small>El Estado se compromete a avanzar con el Plan Nacional de Agua Potable y Saneamiento 2022–2030 y a hacer frente a la inseguridad alimentaria y la pobreza.</p>
+    <div class="cols">
+      <div class="ins"><small lang="en">Proposed insert · internally displaced people</small>
+        <p><b>Personas desplazadas internamente.</b> Honduras mide el desplazamiento interno con su propia encuesta de hogares. Según el estudio del Instituto Nacional de Estadística (INE) basado en la Encuesta Permanente de Hogares de Propósitos Múltiples (EPHPM) 2024, el 46% de las personas desplazadas internamente experimenta inseguridad alimentaria.</p>
+        <p>La pobreza extrema alcanza al 45% de esta población, frente al 43% de la población no desplazada. Estos datos permiten dar seguimiento, año con año, a la situación de las personas desplazadas con los mismos indicadores que se utilizan para el resto del país.</p>
+      </div>
+      <div class="note" lang="en">The two-point gap in extreme poverty may not be statistically meaningful; check with the INE before the text draws a conclusion from it. The comparison value for food insecurity is in the same study and should be added.</div>
+    </div>
+  </div>
+
+  <div class="banner"><b>COMPROMISO 4</b><em>Abordar la crisis en la educación</em></div>
+  <div class="in">
+    <p class="lead nat"><small lang="en">From the 2024 review</small>El Estado se compromete a abordar con urgencia la crisis en la educación.</p>
+    <div class="cols">
+      <div class="ins"><small lang="en">Proposed insert · internally displaced people</small>
+        <p><b>Niñez y adolescencia desplazada.</b> De acuerdo con la EPHPM 2024, el 80% de las niñas, niños y adolescentes desplazados internamente asiste a un centro educativo. [Agregar el valor de la población no desplazada del mismo estudio.]</p>
+      </div>
+      <div class="ins"><small lang="en">Proposed insert · next steps on data</small>
+        <p><b>Próximos pasos.</b> El INE continuará incluyendo el módulo de desplazamiento interno en la EPHPM y publicará cada año los indicadores de los ODS para la población desplazada. El Censo Nacional de Población y Vivienda 2025 pregunta el motivo del cambio de residencia, lo que permitirá analizar el desplazamiento a nivel local.</p>
+      </div>
+      <div class="note" lang="en">"Continuará" and "publicará" are suggested commitments for Honduras to accept or change, not statements of policy.</div>
+    </div>
+  </div>
+  <div class="pn">64</div>
+</div>
+
+<div class="page">
+  <div class="top"><span>Informe Nacional<br>Voluntario</span><b>Honduras</b></div>
+  <div class="goals" aria-hidden="true"><i style="background:#e5243b"></i><i style="background:#dda63a"></i><i style="background:#4c9f38"></i><i style="background:#c5192d"></i><i style="background:#ff3a21"></i><i style="background:#26bde2"></i><i style="background:#fcc30b"></i><i style="background:#a21942"></i><i style="background:#fd6925"></i><i style="background:#dd1367"></i><i style="background:#fd9d24"></i><i style="background:#bf8b2e"></i><i style="background:#3f7e44"></i><i style="background:#0a97d9"></i><i style="background:#56c02b"></i><i style="background:#00689d"></i><i style="background:#19486a"></i></div>
+  <div class="in">
+    <h2>Anexo estadístico<small>Matriz AN-ODS · filas propuestas para la población desplazada internamente</small></h2>
+    <div class="ins" style="margin-top:10px"><small lang="en">Proposed rows for the statistical annex</small>
+      <div class="tw"><table>
+        <tr><th>Indicador</th><th>Población desplazada internamente</th><th>Población no desplazada</th><th>Año</th><th>Fuente</th></tr>
+        <tr><td>1.2.1 Pobreza extrema</td><td class="n">45%</td><td class="n">43%</td><td>2024</td><td>INE, EPHPM 2024, pág. 6</td></tr>
+        <tr><td>2.1.2 Inseguridad alimentaria</td><td class="n">46%</td><td class="n">por agregar</td><td>2024</td><td>INE, EPHPM 2024, pág. 49</td></tr>
+        <tr><td>4.1.2 Asistencia escolar</td><td class="n">80%</td><td class="n">por agregar</td><td>2024</td><td>INE, EPHPM 2024, pág. 37</td></tr>
+      </table></div>
+    </div>
+    <div class="note" lang="en">The annex in the 2024 review is a matrix of national indicators. These rows follow our own column layout because we have not matched the matrix's columns; the INE would place them. Indicator 4.1.2 is officially the completion rate; the study reports attendance.</div>
+
+    <h2 style="margin-top:30px">Buena práctica<small>Recuadro propuesto</small></h2>
+    <div class="ins" style="margin-top:10px"><small lang="en">Proposed good-practice box</small>
+      <p><b>Un módulo de desplazamiento en la encuesta nacional de hogares.</b> En 2023 Honduras incorporó preguntas sobre desplazamiento interno en la EPHPM, y en 2026 el INE publicó los resultados: la primera comparación oficial entre hogares desplazados y no desplazados en pobreza, seguridad alimentaria y educación. Honduras lidera además el grupo de trabajo de la Conferencia Estadística de las Américas que elabora una guía práctica para que otros países produzcan estadísticas armonizadas. Al utilizar una encuesta existente, el enfoque tiene un costo adicional bajo y puede repetirse cada año.</p>
+    </div>
+    <div class="note" lang="en">"En 2023" comes from what the INE reported to the GAIN survey. The Spanish was drafted by us and needs a native review before it goes to Honduras.</div>
+  </div>
+  <div class="pn">166</div>
+</div>
+
+<div class="about" lang="en">
+  <h3>How this fits Honduras's review</h3>
+  <p>Honduras's 2024 review is organised by national commitment ("Compromiso"), not goal by goal, and closes with a statistical annex. Internal displacement appears on four of its 174 pages, in the text on migration and protection, without indicator values.</p>
+  <ul>
+    <li>Each insert sits under the commitment it belongs to, as a bold-led paragraph in Spanish.</li>
+    <li>The page follows the review's layout: commitment banner, lead paragraph, two columns, goal colours at the edge.</li>
+    <li>We could confirm the titles of commitments 2 and 4 only. Extreme poverty belongs under the commitment on poverty, whose number we did not confirm, so it is in the annex rows and mentioned under commitment 2.</li>
+    <li>The grey sentences are paraphrased. No government logo, emblem or cover is reproduced.</li>
+  </ul>
+  <p>Sources: <a href="https://hlpf.un.org/sites/default/files/vnrs/2024/VNR%202024%20Honduras%20Report.pdf">Honduras's 2024 Voluntary National Review</a>; <a href="https://ine.gob.hn/wp-content/uploads/2026/04/Estudio-Poblacion-Desplazada-Internamente-EPHPM-2024.pdf">INE study on internally displaced people, EPHPM 2024</a>; <a href="../../#sdg/HND">Honduras in the EGRISS portal</a>.</p>
+</div>
+
+</div>
+</body>
+</html>

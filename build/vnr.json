@@ -58,8 +58,16 @@
    "Inserts laid out like Uganda's 2024 review"
   ],
   "ZMB": [
-   "vnr/chapter/",
-   "A stand-alone chapter with the SDG visual identity"
+   "vnr/zambia/",
+   "Inserts laid out like Zambia's 2023 review"
+  ],
+  "HND": [
+   "vnr/honduras/",
+   "Inserts laid out like Honduras's 2024 review, in Spanish"
   ]
- }
+ },
+ "generic": [
+  "vnr/chapter/",
+  "Stand-alone chapter"
+ ]
 }

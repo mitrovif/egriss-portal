@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zambia review inserts mock-up</title>
+<meta name="description" content="A mock-up showing how survey figures on refugees and the host community could be inserted into Zambia's Voluntary National Review, laid out the way that review writes its section on leaving no one behind, with a bar chart in its style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: A4 report pages on a grey desk, following the reviewed report's own rhythm: a thin blue rule, two justified columns of bold-led paragraphs, a captioned bar chart with its source. One theme by choice: it stands in for printed pages. */
+  --desk:#6f7680; --page:#ffffff; --ink:#22252a; --blue:#1f6fb5; --b1:#4472c4; --b2:#ed7d31; --grid:#d9d9d9; --ins:#0f7f86; --insbg:#eef7f7; --flag:#8a4b12; --flagbg:#fdf1e7;
+  --body:"Lato","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 14.5px/1.5 var(--body)}
+.mock{background:var(--flagbg);color:var(--flag);padding:10px 16px;font-size:13.5px;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+.mock b{border:1px solid currentColor;border-radius:2px;padding:1px 7px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.key{max-width:794px;margin:14px auto 0;padding:0 16px;color:#fff;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.wrap{padding:14px 16px 40px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.page{background:var(--page);width:100%;max-width:794px;min-height:1040px;padding:70px clamp(18px,10vw,96px) 76px;position:relative;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.page::before{content:"";position:absolute;left:clamp(18px,7vw,52px);right:clamp(18px,7vw,52px);top:36px;border-top:1.5px solid var(--blue)}
+.foot{position:absolute;bottom:30px;left:clamp(18px,10vw,96px);right:clamp(18px,10vw,96px);display:flex;justify-content:space-between;font-size:12.5px;color:var(--blue)}
+.foot b{color:var(--ink);font-weight:400}
+.cols{columns:2;column-gap:28px}
+.cols>*{break-inside:avoid}
+p{margin:0 0 16px;text-align:justify;hyphens:auto}
+p b.run{color:var(--blue)}
+.nat{color:#6a7079}.nat b.run{color:#7f9fc4}
+.nat small,.ins>small{display:block;font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;text-align:left}
+.nat small{color:#8a9098}
+.ins{border-left:4px solid var(--ins);background:var(--insbg);padding:10px 12px 1px;margin:0 0 16px}
+.ins>small{color:var(--ins)}
+.note{font-size:12.5px;color:var(--flag);background:var(--flagbg);padding:8px 12px;margin:0 0 16px;text-align:left;line-height:1.45}
+.cap{font-weight:700;font-size:13.5px;margin:6px 0 8px}
+.src{font-size:13px;margin:8px 0 14px}
+.chart{padding:4px 0 0}
+.plot{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0}
+.yax{display:flex;flex-direction:column;justify-content:space-between;height:200px;font-size:11px;color:#555;text-align:right;padding-right:6px}
+.yax span{line-height:1;transform:translateY(-5px)}
+.area{position:relative;height:200px;background:linear-gradient(var(--grid),var(--grid)) 0 0/100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) 0 25%/100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) 0 50%/100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) 0 75%/100% 1px no-repeat;border-bottom:1px solid #9a9a9a}
+.grp{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-end;padding:0 4px}
+.g{display:flex;align-items:flex-end;gap:2px;height:100%;flex:1 1 0;justify-content:center;min-width:0}
+.g i{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;width:clamp(12px,3vw,22px);background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 72%,#fff));position:relative}
+.g i b{position:absolute;top:-15px;font:400 10px var(--body);font-style:normal;white-space:nowrap}
+.xl{display:flex;justify-content:space-around;margin-left:38px;padding:5px 4px 0}
+.xl span{flex:1 1 0;text-align:center;font-size:10.5px;line-height:1.2;color:#444;min-width:0;padding:0 2px}
+.leg{display:flex;justify-content:center;gap:18px;font-size:11.5px;color:#444;margin-top:8px}
+.leg i{display:inline-block;width:9px;height:9px;margin-right:5px}
+.about{background:var(--page);max-width:794px;width:100%;padding:22px clamp(18px,10vw,96px);box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.about h2{font:700 18px var(--body);margin:0 0 8px}.about li{margin:4px 0}.about p{text-align:left}
+a{color:#176fa3}a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:620px){.cols{columns:1}.page{min-height:0}p{text-align:left}}
+</style>
+</head>
+<body>
+<div class="mock"><b>Mock-up</b><span>Prepared by the EGRISS Secretariat to show how survey figures on refugees and their hosts could sit in Zambia's next review. Not a government document. Figures are provisional and not confirmed by the Zambia Statistics Agency.</span></div>
+<div class="key"><span><i style="background:#d7dadd"></i>Grey text: what Zambia's 2023 review said, paraphrased</span><span><i style="background:#0f7f86"></i>Teal blocks: text and figures proposed for insertion</span></div>
+
+<div class="wrap">
+
+<div class="page">
+  <div class="cols">
+    <p class="nat"><small>From the 2023 review, leaving no one behind</small><b class="run">Socio-economic inclusion of refugees and asylum seekers.</b> The 2023 review reports 81,098 registered refugees and asylum seekers at December 2022. It describes their free access to health care and education, to documentation, legal aid and financial services, and the land set aside for refugees to farm.</p>
+    <div class="ins"><small>Proposed insert · what the data show</small>
+      <p><b class="run">Refugees and host communities in the SDG indicators.</b> In 2025 a Forced Displacement Survey measured SDG indicators for refugees and for households in the surrounding host communities with one questionnaire. Three in four people in both groups were food insecure. Refugees had better access than their neighbours to improved drinking water (98 percent against 75 percent) and sanitation (75 percent against 29 percent), and 72 percent of refugee children under five had their birth registered, against 24 percent in the host community (Figure A).</p>
+      <p>The results show that the communities hosting refugees are themselves among those at risk of being left behind. They support an area-based approach in which services reach refugees and hosts together.</p>
+    </div>
+    <div class="ins"><small>Proposed insert · next steps on data</small>
+      <p><b class="run">Data on refugees in national surveys.</b> To track these indicators through the national statistical system and compare them with national averages, the Government will consider including questions that identify refugees in the next national household survey.</p>
+    </div>
+    <div class="note">"Host community" means the communities around refugee settlements, not Zambia as a whole. School attendance and birth registration were calculated for this mock-up and are not in the published survey values. "Will consider" is suggested wording for Zambia to accept or change.</div>
+  </div>
+
+  <div class="ins" style="margin-top:6px"><small>Proposed figure</small>
+    <div class="cap">Figure A SDG indicators for refugees and the host community, 2025</div>
+    <div class="chart">
+      <div class="plot"><div class="yax"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+        <div class="area"><div class="grp">
+          <div class="g"><i style="--c:var(--b1);height:76%"><b>76%</b></i><i style="--c:var(--b2);height:76%"><b>76%</b></i></div>
+          <div class="g"><i style="--c:var(--b1);height:88%"><b>88%</b></i><i style="--c:var(--b2);height:81%"><b>81%</b></i></div>
+          <div class="g"><i style="--c:var(--b1);height:98%"><b>98%</b></i><i style="--c:var(--b2);height:75%"><b>75%</b></i></div>
+          <div class="g"><i style="--c:var(--b1);height:75%"><b>75%</b></i><i style="--c:var(--b2);height:29%"><b>29%</b></i></div>
+          <div class="g"><i style="--c:var(--b1);height:24%"><b>24%</b></i><i style="--c:var(--b2);height:13%"><b>13%</b></i></div>
+          <div class="g"><i style="--c:var(--b1);height:72%"><b>72%</b></i><i style="--c:var(--b2);height:24%"><b>24%</b></i></div>
+        </div></div></div>
+      <div class="xl"><span>Food insecurity</span><span>School attendance, 6 to 17</span><span>Improved drinking water</span><span>Improved sanitation</span><span>Electricity</span><span>Birth registration, under 5</span></div>
+      <div class="leg"><span><i style="background:var(--b1)"></i>Refugees</span><span><i style="background:var(--b2)"></i>Host community</span></div>
+    </div>
+    <div class="src">Source: Forced Displacement Survey, Zambia, 2025</div>
+  </div>
+  <div class="foot"><span>Mock-up in the layout of Zambia's Voluntary National Review</span><b>14</b></div>
+</div>
+
+<div class="about">
+  <h2>How this fits Zambia's review</h2>
+  <p>Zambia's 2023 review covers refugees in one paragraph of its section on leaving no one behind, written like its neighbours on persons with disabilities and vulnerable populations: a bold blue lead-in, then policy and programme facts. It gives the number registered but no SDG indicator values for refugees.</p>
+  <ul>
+    <li>The inserts are two more paragraphs in the same form, placed after the existing refugee paragraph.</li>
+    <li>The chart follows the review's figures: bold caption above, paired bars with percentage labels, legend beneath, source line below.</li>
+    <li>The grey paragraph is paraphrased from the 2023 review. No government emblem or cover is reproduced.</li>
+    <li>A fuller stand-alone version with all six indicators, data gaps and an annex table is the <a href="../chapter/">displacement chapter mock-up</a>.</li>
+  </ul>
+  <p>Sources: <a href="https://hlpf.un.org/sites/default/files/vnrs/2023/VNR%202023%20Zambia%20Report.pdf">Zambia's 2023 Voluntary National Review</a>; <a href="https://data.unhcr.org/en/documents/details/119726">Forced Displacement Survey for Zambia</a>; <a href="../../#sdg/ZMB">Zambia in the EGRISS portal</a>.</p>
+</div>
+
+</div>
+</body>
+</html>
