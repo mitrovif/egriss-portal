@@ -104,14 +104,7 @@ for x in csv.DictReader(open(SDG + "gain_sdg_values_calculated.csv", encoding="u
     if x["sdg"] not in d["inds"]: d["inds"].append(x["sdg"])
     d["year"] = d["year"] or x["year"]
 data["datasets"] = sorted(ds.values(), key=lambda d: (-len(d["inds"]), d["country"]))
-asks = []
-for x in csv.DictReader(open(SDG + "census_sdg_tabulation_targets.csv", encoding="utf-8-sig")):
-    asks.append({"country": x["country"], "what": "Census: tabulation of " + x["sdg_vars_in_census"], "who": x["nso"], "pop": x["identifies"], "status": x["route"], "ex": x["example"]})
-for x in csv.DictReader(open(SDG + "nso_census_targets.csv", encoding="utf-8-sig")):
-    asks.append({"country": x["country"], "what": x["source"] + ": " + x["ask"], "who": x["ask_who"], "pop": x["population"], "status": x["status"], "ex": ""})
-for x in csv.DictReader(open(SDG + "mics_acquisition_targets.csv", encoding="utf-8-sig")):
-    asks.append({"country": x["country"], "what": x["survey"] + ": " + x["what_we_need"], "who": x["ask_who"], "pop": x["population"], "status": x["status"], "ex": x["gain_example"]})
-data["asks"] = asks
+# The lists of requests to offices stay out of the published page: they are working lists, not content.
 
 # ---- SDG: variables per survey, written out from the values file and the methodology record ----
 FDS = ("Intro_07", "Refugees", "Host community")
