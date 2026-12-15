@@ -1080,7 +1080,9 @@ function renderDrawer(){
       <small>Used by: ${d.inds.length} SDG ${d.inds.length===1?'value':'values'}${ex?' · GAIN example '+ex:''}${bs!=null?' · questionnaire in ID Questions':''}</small></div>`};
   const A=Q.datasets.filter(d=>HOLD[d.src]), C=Q.datasets.filter(d=>!HOLD[d.src]);
   $('drawer').innerHTML=`<button class="x" type="button" data-act="dsclose">Close ✕</button>
-    <div><p class="eyebrow">Datasets</p><h2 style="font-size:24px;margin-top:6px">Where to get the data</h2><p class="lnote" style="margin-top:6px">The datasets behind the values, examples and questionnaires in this portal, and who holds them.</p></div>
+    <div><p class="eyebrow">Datasets</p><h2 style="font-size:24px;margin-top:6px">Where to get the data</h2><p class="lnote" style="margin-top:6px">The datasets behind the values, examples and questionnaires in this portal, and who holds them.</p>
+      <p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px"><a class="wsbtn" href="${SDGSITE}calculated.html#datasets" target="_blank" rel="noopener" style="--lc:${LAYER.sdg.col}">Survey datasets on the SDG site ↗</a><a class="wsbtn" href="https://mitrovif.github.io/idq-map/compared.html" target="_blank" rel="noopener" style="--lc:${LAYER.idq.col}">Questionnaires on the ID Questions site ↗</a><a class="wsbtn" href="https://mitrovif.github.io/GAIN-story/" target="_blank" rel="noopener" style="--lc:${LAYER.gain.col}">Examples in the GAIN story ↗</a></p>
+      <p class="lnote">Each site keeps the list for its own workstream. This is the combined index.</p></div>
     <div class="sech"><h3>Held elsewhere · ${A.length}</h3><span class="lnote">request them from the holder</span></div>${A.map(row).join('')}
     <div class="sech"><h3>Hosted by EGRISS · 0</h3></div><div class="dsrow"><span>None yet.</span><small>EGRISS hosts a file only when no one else does and the producer agrees.</small></div>
     <div class="sech"><h3>Holder still to add · ${C.length}</h3><span class="lnote">we are still recording where these can be requested</span></div>${C.map(row).join('')}`;
