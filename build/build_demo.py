@@ -649,6 +649,8 @@ data["subn"] = {iso: {"unit": (_s["meta"][iso]["unit"] if iso in _s["val"] else 
                       "map": iso in _s["val"]}
                 for iso in set(_s["val"]) | set(_s["tab"]) | set(_s["rep"])}
 _s["val"], _s["tab"], _s["rep"] = {}, {}, {}
+# The questions as printed are on the ID Questions site (compared.html), from its data/questionnaires.json.
+data["exc"] = {"img": [], "row": {}, "cell": {}, "file": {}}
 data.pop("script"); data = scrub(data); data["script"] = {}
 tpl = open(os.path.join(HERE, "demo_template.html"), encoding="utf-8").read()
 html = (tpl.replace("__QDATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))

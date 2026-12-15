@@ -396,7 +396,7 @@ function identBand(iso,src,r0){
   const bs=Q.link[src];
   return `<div class="band" style="border-left:3px solid ${LAYER.idq.col}"><div class="lhead"><h2>Who is counted</h2><span class="lnote">how the groups were identified · shared with ID Questions</span></div>
     <div class="how"><div class="howr"><span class="hk">Groups from</span><div class="hv">${r0.gv?`<div class="vars">${vchip(r0.country,r0.gv)}</div>`:'<span>The survey\'s sample <i class="pill tbc">To confirm</i></span>'}<span>${esc(r0.g1)}${r0.g2?' compared with '+esc(r0.g2.toLowerCase()):', no comparison group'}</span></div></div></div>
-    ${bs!=null?`<p style="margin-top:10px">The questionnaire asks ${itemsAsked(bs).length} of the 13 EGRISS identification questions, ${itemsAsked(bs).filter(m=>m.core).length} of the 5 core ones.</p><details class="idfold"><summary>Show the identification questions as asked</summary><div class="idq" style="margin-top:8px">${identList(bs)}</div></details>
+    ${bs!=null?`<p style="margin-top:10px">The questionnaire asks ${itemsAsked(bs).length} of the 13 EGRISS identification questions, ${itemsAsked(bs).filter(m=>m.core).length} of the 5 core ones.</p><p style="margin:8px 0 0"><a class="rlk" href="https://mitrovif.github.io/idq-map/compared.html#q=${bs}" target="_blank" rel="noopener">The identification questions as asked ↗</a></p>
       <p class="lnote">${Q.idcmp[src]?'':'Whether these questions give the same groups as the group variable has not been compared in this file.'}</p>
       ${Q.idcmp[src]?`<h3>Do the questions give the same groups?</h3><div class="tw"><table class="snt"><tr><th>Group in the sample</th><th>Question</th><th>Answers</th></tr>${Q.idcmp[src].map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')}</table></div><p class="lnote">Counted in the survey file, unweighted. The sample group and the answers mostly agree for refugees; they do not for the host sample.</p>`:''}
       <div>${act('open-idq',bs,'Open in ID Questions →','lkbtn',`style="--lc:${LAYER.idq.col}"`)}</div>`
@@ -1050,19 +1050,17 @@ function printed(r,seen){
   return '';
 }
 const qBlock=(r,seen)=>`<div class="bq"><div class="l"><span class="qid">${esc(r[1])}</span><i class="pill a-${r[3]}">${esc(r[3])}</i>${r[4]!=='n.a.'&&r[4]!=='none'?`<span class="qmeta">${esc(r[4])}</span>`:''}</div><div class="t"><div class="o">${esc(r[5])}</div>${r[7]&&r[7]!==r[5]?`<div class="e">${esc(r[7])} ${r[8]?'<i class="pill draft">Draft</i>':''}</div>`:''}${r[11]?`<div class="route">↳ ${esc(r[11])}</div>`:''}${printed(r,seen)}<details><summary>Response options and coding note</summary><p>${esc(r[9])}</p>${r[10]?`<p style="margin-top:6px">${esc(r[10])}</p>`:''}</details></div></div>`;
-function qOpen(s,iso,noBack){ const seen=new Set(), nEx=Q.bank.filter(r=>r[0]===s&&r[2]!=='none'&&(Q.exc.row[r[12]]!=null||Q.exc.cell[r[12]])).length;
+function qOpen(s,iso,noBack){ 
   const all=Q.bank.filter(r=>r[0]===s), coded=all.filter(r=>r[2]!=='none'), src=Object.keys(Q.link).find(k=>Q.link[k]===s), rows=src?surveysOf(iso).get(src):null, asked=itemsAsked(s), extra=EXTRA.filter(k=>bankFor(s,k).length);
   const langs=[...new Set(all.map(r=>r[6]).filter(Boolean))];
   return `<div class="exopen">${noBack?'':`<div>${act('svclose','','← All questionnaires','lk')}</div>`}
     <div><span class="exmeta">${esc(Q.surveys[s][0]).toUpperCase()} · QUESTIONNAIRE</span><h2 style="margin-top:4px">${esc(Q.surveys[s][1])}</h2></div>
     <div class="ptiles"><div><b>${asked.length} of 13</b><span>EGRISS questions asked</span></div><div><b>${asked.filter(m=>m.core).length} of 5</b><span>core questions asked</span></div><div><b>${coded.length}</b><span>identification questions${langs.length?' · '+esc(langs.join(', ')):''}</span></div></div>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${modDots(s)}<span class="legend" style="font-size:12px"><span>Wording compared with EGRISS:</span><span><i class="sw" style="background:var(--teal)"></i>same</span><span><i class="sw" style="background:var(--blue)"></i>close</span><span><i class="sw" style="background:var(--gold)"></i>partial</span><span><i class="sw" style="background:var(--red)"></i>different</span></span></div>
-    <div><h3 style="margin-bottom:4px">The 13 EGRISS questions in order, and how this questionnaire asks each</h3>
-      <div class="mflow2">${Q.model.map((m,i)=>{const rs=bankFor(s,m.code); return `<div class="mf two ${m.core?'core':''} ${rs.length?'':'na'}"><div class="mfk"><b>${i+1}</b></div>
-        <div class="mfb"><span class="route">↳ ${esc(m.skip||'Ask all')}</span><b tabindex="0" style="cursor:help" ${tipA('Module wording'+(m.core?' · core':' · optional'),esc(m.stem)+(m.opts.length?'<br><br>'+m.opts.map(o=>esc(o)).join('<br>'):''))}>${esc(m.title)}${m.core?' <i class="pill ok">Core</i>':''}</b>
-          ${rs.length?rs.map(r=>qBlock(r,seen)).join(''):'<span class="lnote">Not asked</span>'}</div></div>`}).join('')}</div></div>
-    ${extra.length?`<div><h3 style="margin-bottom:6px">Related questions outside the 13 EGRISS questions</h3><div class="stack" style="gap:8px">${extra.map(k=>bankFor(s,k).map(r=>`<div><span class="lnote">${esc(k)} · ${esc(ITEM[k]||k)}</span>${qBlock(r,seen)}</div>`).join('')).join('')}</div></div>`:''}
-    <p class="lnote">Only the identification part is shown; ${all.length-coded.length} other questions from this questionnaire are kept in the record. ${nEx?(nEx===coded.length?'Each question is shown as it appears in the original questionnaire.':nEx+' of '+coded.length+' questions are shown as they appear in the original questionnaire; the others could not be located in the file.'):'The original questionnaire is not in our files yet, so the questions are shown as recorded in the question bank.'}</p>
+    <div><h3 style="margin-bottom:6px">Which of the 13 EGRISS questions it asks</h3>
+      <p style="color:var(--soft);font-size:14px"><b style="color:var(--ink);font-weight:600">Asked:</b> ${asked.length?asked.map(m=>esc(m.title)).join(', '):'none'}.${asked.length<Q.model.length?` <b style="color:var(--ink);font-weight:600">Not asked:</b> ${Q.model.filter(m=>!asked.includes(m)).map(m=>esc(m.title)).join(', ')}.`:''}</p>
+      <p style="margin:12px 0 0"><a class="wsbtn" href="https://mitrovif.github.io/idq-map/compared.html#q=${s}" target="_blank" rel="noopener" style="--lc:${LAYER.idq.col}">The questions as asked, and as printed ↗</a></p>
+      <p class="lnote">The wording of each question, its answer options, who is asked and the page of the original questionnaire are on the ID Questions site.</p></div>
     ${rows?`<div class="also"><span>Used for</span>${act('open-sdg',src,'SDG values from this survey →','mini',`style="--lc:${LAYER.sdg.col}"`)}</div>`:''}</div>`;
 }
 function pIdq(){
@@ -1143,8 +1141,7 @@ function render(){
   if(level==='world'&&layer==='gain'&&chosen) coverMap(fEx);
   if(level==='country'&&layer==='gain') coverBig(fEx);
   const bs=level==='world'&&layer==='sdg', bi=level==='world'&&layer==='idq';
-  $('b-sdg').hidden=true; $('b-idq').hidden=!bi;
-  if(bi){ renderFlowModule(); renderModel(); renderBank() }
+  $('b-sdg').hidden=true; $('b-idq').hidden=true;
   setHash();
 }
 document.addEventListener('click',e=>{
