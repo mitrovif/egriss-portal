@@ -641,7 +641,15 @@ def scrub(o):
     if isinstance(o, list): return [scrub(x) for x in o]
     if isinstance(o, dict): return {k: scrub(v) for k, v in o.items()}
     return o
-_script = data.pop("script"); data = scrub(data); data["script"] = _script
+# The calculation detail and the values below country level are on the SDG site (calculated.html, below-country.html).
+# The portal keeps a short summary of what exists there and links to it.
+_s = data["sub"]
+data["subn"] = {iso: {"unit": (_s["meta"][iso]["unit"] if iso in _s["val"] else _s["tab"][iso]["unit"] if iso in _s["tab"] else _s["rep"][iso]["unit"]),
+                      "ind": sorted(set(_s["val"].get(iso, {})) | set(_s["tab"].get(iso, {}).get("ind", {})) | set(_s["rep"].get(iso, {}).get("ind", {}))),
+                      "map": iso in _s["val"]}
+                for iso in set(_s["val"]) | set(_s["tab"]) | set(_s["rep"])}
+_s["val"], _s["tab"], _s["rep"] = {}, {}, {}
+data.pop("script"); data = scrub(data); data["script"] = {}
 tpl = open(os.path.join(HERE, "demo_template.html"), encoding="utf-8").read()
 html = (tpl.replace("__QDATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
            .replace("__COVER__", cover).replace("__FONT__", font))
