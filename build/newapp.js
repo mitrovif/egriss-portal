@@ -462,15 +462,14 @@ function findBlock(e,k){ const D=(Q.docs||{})[e[0]]; if(!D) return ''; const [st
     if(c==='d'){ if(k.src) v=act('ds',k.src,'Where to get the dataset →','lk')+(v?'<br>'+v:''); if(v&&acc) v+=`<br><small class="lnote">Access: ${esc(acc)}</small>` }
     const ask=!v&&(c==='q'||c==='d');
     return `<tr class="${v?'has':'no'}"><th><i class="fd ${v?'on':''}"></i>${n}</th><td>${v||`<span class="lnote">${none}${ask?' · to request from '+org:''}</span>`}</td></tr>` };
-  const feeds=[k.rows?'SDG':'',k.bs!=null?'ID Questions':''].filter(Boolean);
-  return `<div class="findb"><h3>Where to find it</h3><table class="meta fnd">${DOCK.map(x=>line(x[0],x[1])).join('')}<tr><th>Held by</th><td>${esc(e[3]||'not recorded')}</td></tr>${feeds.length?`<tr><th>Feeds</th><td>${feeds.join(' · ')}</td></tr>`:''}</table>
+    return `<div class="findb"><h3>Where to find it</h3><table class="meta fnd">${DOCK.map(x=>line(x[0],x[1])).join('')}<tr><th>Held by</th><td>${esc(e[3]||'not recorded')}</td></tr></table>
     <p class="lnote">Links found by an automatic scan of this example's source${Q.docsDate?' on '+esc(Q.docsDate):''}, by the wording of the links. Not checked by a person.</p></div>` }
 const findDots=e=>{ const D=(Q.docs||{})[e[0]]; return D?`<span class="fdots" ${tipA('Where to find it',DOCK.map(x=>x[1]+': '+((D[2][x[0]]||[]).length?'link found':'not located')).join('<br>'))}>${DOCK.map(x=>`<i class="${(D[2][x[0]]||[]).length?'on':''}">${x[1][0]}</i>`).join('')}</span>`:'' };
 function exOpen(e,iso,noBack){ const k=exLinks(iso,e[0]), c=Q.ctry[iso], x=Q.gx[e[0]]||{}, pills=a=>a.map(t=>`<i class="pill plain">${esc(t)}</i>`).join(' ');
   const row=(k_,v,tip)=>v?`<tr><th>${k_}</th><td ${tip?tipA(k_,tip)+' tabindex="0" style="cursor:help"':''}>${v}</td></tr>`:'';
   const basis=b=>b==='title'?'Read from the title of the example.':b==='none'?'':b?'Assigned from: '+esc(b)+'.':'';
-  const also=[false&&k.rows?act('open-sdg',k.src,`SDG · ${k.rows.length} values`,'mini',`style="--lc:${LAYER.sdg.col}"`):false&&k.rep?act('open-sdg','__rep','SDG · values by state','mini',`style="--lc:${LAYER.sdg.col}"`):'',
-              k.bs!=null?act('open-idq',k.bs,`ID Questions · ${itemsAsked(k.bs).length} of 13 items`,'mini',`style="--lc:${LAYER.idq.col}"`):'', k.src?act('ds',k.src,'Dataset','mini','style="--lc:var(--line2)"'):''].filter(Boolean).join('');
+  const also=[k.rows?act('open-sdg',k.src,'SDG values from this survey →','mini',`style="--lc:${LAYER.sdg.col}"`):'',
+              k.bs!=null?act('open-idq',k.bs,'Its questionnaire in ID Questions →','mini',`style="--lc:${LAYER.idq.col}"`):'', k.src?act('ds',k.src,'Dataset','mini','style="--lc:var(--line2)"'):''].filter(Boolean).join('');
   return `<div class="exopen">${noBack?'':`<div>${act('exclose','','← All examples','lk')}</div>`}
     <div class="cover full">${e[9]?`<a href="covers/ex${e[0]}.jpg" target="_blank" rel="noopener" ${tipA('Cover','Open the full-size cover')}><img src="covers/ex${e[0]}.jpg" alt="Cover of the example" onerror="this.parentNode.style.display='none'"></a>`:''}<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><span class="exmeta">GAIN ${e[1]} · EXAMPLE ${e[0]} · ${esc(c.n).toUpperCase()}</span><h2>${esc(e[2])}</h2><span style="font-size:13.5px;color:var(--soft)">${esc(e[3])}</span>
       <div>${e[4]?'<i class="pill ok">Uses the Recommendations</i>':'<i class="pill plain">Not using them, or not known</i>'}</div></div></div>
@@ -1064,7 +1063,7 @@ function qOpen(s,iso,noBack){ const seen=new Set(), nEx=Q.bank.filter(r=>r[0]===
           ${rs.length?rs.map(r=>qBlock(r,seen)).join(''):'<span class="lnote">Not asked</span>'}</div></div>`}).join('')}</div></div>
     ${extra.length?`<div><h3 style="margin-bottom:6px">Related questions outside the 13 EGRISS questions</h3><div class="stack" style="gap:8px">${extra.map(k=>bankFor(s,k).map(r=>`<div><span class="lnote">${esc(k)} · ${esc(ITEM[k]||k)}</span>${qBlock(r,seen)}</div>`).join('')).join('')}</div></div>`:''}
     <p class="lnote">Only the identification part is shown; ${all.length-coded.length} other questions from this questionnaire are kept in the record. ${nEx?(nEx===coded.length?'Each question is shown as it appears in the original questionnaire.':nEx+' of '+coded.length+' questions are shown as they appear in the original questionnaire; the others could not be located in the file.'):'The original questionnaire is not in our files yet, so the questions are shown as recorded in the question bank.'}</p>
-    ${false&&rows?`<div class="also"><span>Used for</span>${act('open-sdg',src,`SDG · ${rows.length} values calculated from this survey`,'mini',`style="--lc:${LAYER.sdg.col}"`)}</div>`:''}</div>`;
+    ${rows?`<div class="also"><span>Used for</span>${act('open-sdg',src,'SDG values from this survey →','mini',`style="--lc:${LAYER.sdg.col}"`)}</div>`:''}</div>`;
 }
 function pIdq(){
   const iso=gSel, c=Q.ctry[iso], one=c.sv.length===1, open=one?c.sv[0]:(fSv!=null&&c.sv.includes(fSv)?fSv:null);
@@ -1178,7 +1177,7 @@ document.addEventListener('click',e=>{
   else if(a==='src'){ fSrc=v; fInd=null; if(v==='__rep'&&!(mapInd&&Q.sub.rep[gSel].ind[mapInd])) mapInd=Object.keys(Q.sub.rep[gSel].ind)[0]; render() }
   else if(a==='ind'){ fInd=v; mapInd=v; mapG=0; render() }
   else if(a==='sv'){ fSv=+v; render() }
-  else if(a==='open-sdg'){ if(level==='world'){ fSrc=v; layer='sdg'; enterLayer(); render(); zoomIn(); return } layer='sdg'; enterLayer(); fSrc=v; fInd=null; if(v==='__rep') mapInd=Object.keys(Q.sub.rep[gSel].ind)[0]; render() }
+  else if(a==='open-sdg'){ if(level==='world'){ fSrc=v; layer='sdg'; enterLayer(); render(); zoomIn(); return } layer='sdg'; enterLayer(); fSrc=v; fInd=null; render() }
   else if(a==='open-idq'){ layer='idq'; enterLayer(); fSv=+v; render(); if(level==='world') zoomIn() }
   else if(a==='ds'){ hitSrc=v||null; renderDrawer() }
   else if(a==='dsclose'){ $('drawer').hidden=true }
