@@ -575,6 +575,22 @@
    "page": 43,
    "found": true,
    "src": "Lebanon MICS 2023 Subnational (CAS)"
+  },
+  "Norway|1.2.1|41.8%|SSB StatBank table 12599|": {
+   "img": "reports/nor_ssb_12599_lowincome2024.jpg",
+   "w": 1100,
+   "h": 752,
+   "page": "",
+   "found": true,
+   "src": "SSB StatBank table 12599"
+  },
+  "Norway|1.2.1|47.3%|SSB resettled refugees article 2025|": {
+   "img": "reports/nor_ssb_kvoteflyktninger_fig13.jpg",
+   "w": 759,
+   "h": 1112,
+   "page": "",
+   "found": true,
+   "src": "SSB resettled refugees article 2025"
   }
  },
  "sources": {
@@ -793,6 +809,22 @@
    "url": "https://www.unhcr.org/sites/default/files/2025-06/study-of-socio-economic-conditions-of-refugees-in-italy.pdf",
    "url_kind": "pdf",
    "file": "UNHCR_socioeconomic_refugees_italy_2025.pdf"
+  },
+  "SSB StatBank table 12599": {
+   "title": "12599: Personer i husholdninger med lavinntekt, etter gruppe, år og populasjon",
+   "publisher": "Statistisk sentralbyrå (SSB)",
+   "year": "2026",
+   "url": "https://www.ssb.no/statbank/table/12599",
+   "url_kind": "landing",
+   "file": ""
+  },
+  "SSB resettled refugees article 2025": {
+   "title": "Stor andel med lavinntekt blant syriske kvoteflyktninger (figur 13)",
+   "publisher": "Statistisk sentralbyrå (SSB)",
+   "year": "2025",
+   "url": "https://www.ssb.no/befolkning/innvandrere/artikler/stor-andel-med-lavinntekt-blant-syriske-kvoteflyktninger",
+   "url_kind": "landing",
+   "file": ""
   }
  }
 }

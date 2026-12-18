@@ -70,6 +70,13 @@ SOURCES = {
     "https://pcbs.gov.ps/media/l32ajxsb/worldrefugeedayinfograph2026e.pdf", "pdf"),
  "UBOS": _UNHS,
  "UBOS Uganda National Household Survey": _UNHS,
+ # web pages and statistical tables: no PDF; the screenshot in reports/ was taken from the live page (see SCREENSHOTS)
+ "SSB StatBank table 12599": S("nor_ssb_12599_lowincome2024", "",
+    "12599: Personer i husholdninger med lavinntekt, etter gruppe, år og populasjon", "Statistisk sentralbyrå (SSB)", "2026",
+    "https://www.ssb.no/statbank/table/12599", "landing"),
+ "SSB resettled refugees article 2025": S("nor_ssb_kvoteflyktninger_fig13", "",
+    "Stor andel med lavinntekt blant syriske kvoteflyktninger (figur 13)", "Statistisk sentralbyrå (SSB)", "2025",
+    "https://www.ssb.no/befolkning/innvandrere/artikler/stor-andel-med-lavinntekt-blant-syriske-kvoteflyktninger", "landing"),
  "Home Office integration report": S("gbr_ons_resettled_refugees", "nso/United_Kingdom/ex056/pdf.pdf",
     "Early integration outcomes for refugees resettled in England and Wales: 2015 to 2021", "Office for National Statistics (ONS)", "2023",
     "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/articles/earlyintegrationoutcomesforrefugeesresettledinenglandandwales/2015to2021", "landing"),
@@ -453,6 +460,8 @@ def main():
         key = "|".join([r["country"], r["sdg"], r["value"], r["source"], r["page"]])
         d = SOURCES.get(r["source"])
         if not d or not d["f"]:
+            if key in old and not probe:               # a screenshot made by hand (web page or table): keep it
+                man["rows"][key] = old[key]; print("kept     ", key); continue
             print("no file  ", key); continue
         if d["f"] not in docs:
             fp = find_pdf(d["f"])
