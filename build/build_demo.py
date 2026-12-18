@@ -448,13 +448,17 @@ for g in data["sdg"]:
         if not r["iso"]: miss.add(r["country"])
         else: C(r["iso"])
 _rf = os.path.join(HERE, "reports.json"); RPT = json.load(open(_rf)) if os.path.exists(_rf) else {"rows": {}, "sources": {}}   # made by mk_reports.py
+_nat = {}                                               # national values to read the displaced value against (whole country stands in for the host)
+for n in json.load(open(SDG + "sdg_national.json", encoding="utf-8"))["values"]:
+    _nat["|".join([n["country"], n["sdg"], n["value"]])] = [n["national"], n["year"], n["label"], n["source"], n["url"], n["note"]]
 for x in csv.DictReader(open(SDG + "gain_sdg_values_promoted.csv", encoding="utf-8-sig")):
     iso = name2iso.get(x["country"])
     if not iso: miss.add(x["country"]); continue
     _rk = RPT["rows"].get("|".join([x["country"], x["sdg"], x["value"], x["source"], x["page"]]), {}); _rs = RPT["sources"].get(x["source"], {})
     # 6 image, 7 width, 8 height, 9 page in the file, 10 link, 11 report title, 12 publisher and year, 13 what the page says when it differs
     C(iso)["rep"].append([x["sdg"], x["value"], x["population"], x["source"], x["page"], x["method"], _rk.get("img", ""), _rk.get("w", 0), _rk.get("h", 0), _rk.get("page", ""),
-                          (_rs.get("url", "") + ("#page=%s" % _rk["page"] if _rs.get("url_kind") == "pdf" and _rk.get("page") else "")), _rs.get("title", ""), ", ".join(v for v in (_rs.get("publisher", ""), _rs.get("year", "")) if v), _rk.get("check", "")])
+                          (_rs.get("url", "") + ("#page=%s" % _rk["page"] if _rs.get("url_kind") == "pdf" and _rk.get("page") else "")), _rs.get("title", ""), ", ".join(v for v in (_rs.get("publisher", ""), _rs.get("year", "")) if v), _rk.get("check", ""),
+                          _nat.get("|".join([x["country"], x["sdg"], x["value"]])) or _nat.get("|".join([x["country"], x["sdg"], ""])) or ""])
 for k, (cn, sv) in enumerate(surveys):
     iso = name2iso.get(cn)
     if iso: C(iso)["sv"].append(k)

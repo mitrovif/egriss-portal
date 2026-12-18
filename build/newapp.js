@@ -542,6 +542,7 @@ function pOverview(){
 document.addEventListener('input',e=>{ if(e.target.id!=='cfind') return; const q=e.target.value.trim().toLowerCase(); let n=0; $('cfl').querySelectorAll('.crow').forEach(b=>{ const on=b.firstChild.textContent.toLowerCase().includes(q); b.hidden=!on; n+=on }); $('cfnone').hidden=n>0 });
 function repCard(x){ const pg=x[9]||x[4];
   return `<div class="rcard" style="--gc:${gcolOf(x[0])}"><div class="itop">${goalTile(x[0])}<span><b style="font-weight:600">${esc((Q.sdg.find(d=>d.c===x[0])||{n:'Indicator '+x[0]}).n)}</b><br><small>${esc(x[2])}</small></span><b class="rv">${esc(x[1])}</b></div>
+    ${x[14]?`<div class="rnat"><span class="rnv">${esc(x[14][0])}</span><span>${esc(x[14][2]==='whole country'?'Whole country':x[14][2][0].toUpperCase()+x[14][2].slice(1))}, ${esc(x[14][1])}<br><small>${x[14][4]?`<a href="${esc(x[14][4])}" target="_blank" rel="noopener">${esc(x[14][3])} ↗</a>`:esc(x[14][3])}${x[14][5]?' · '+esc(x[14][5]):''}</small></span></div>`:''}
     ${x[13]?`<div class="fl"><i class="pill flag">Check</i><span>The report page says something different: ${esc(x[13])}</span></div>`:''}
     ${x[6]?`<p style="margin:8px 0 0"><a class="rlk" href="${SDGSITE}calculated.html#rep-${gSel}" target="_blank" rel="noopener">See the report page this was read from ↗</a></p>`:''}
     <p class="rsrc">${esc(x[11]||x[3])}${x[12]?' · '+esc(x[12]):''}${pg?' · page '+esc(pg):''}${x[10]?` · <a href="${esc(x[10])}" target="_blank" rel="noopener">Open the report ↗</a>`:''}</p></div>` }
