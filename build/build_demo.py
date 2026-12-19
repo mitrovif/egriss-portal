@@ -450,7 +450,7 @@ for g in data["sdg"]:
 _rf = os.path.join(HERE, "reports.json"); RPT = json.load(open(_rf)) if os.path.exists(_rf) else {"rows": {}, "sources": {}}   # made by mk_reports.py
 _nat = {}                                               # national values to read the displaced value against (whole country stands in for the host)
 for n in json.load(open(SDG + "sdg_national.json", encoding="utf-8"))["values"]:
-    _nat["|".join([n["country"], n["sdg"], n["value"]])] = [n["national"], n["year"], n["label"], n["source"], n["url"], n["note"]]
+    _nat["|".join([n["country"], n["sdg"], n["value"]])] = [n["national"], n["year"], n["label"], n["source"], n["url"], n["note"], n.get("same_source", False), n.get("displaced_year", ""), n.get("series", ""), n.get("producer", ""), n.get("match"), n.get("nature", ""), n.get("direct")]
 for x in csv.DictReader(open(SDG + "gain_sdg_values_promoted.csv", encoding="utf-8-sig")):
     iso = name2iso.get(x["country"])
     if not iso: miss.add(x["country"]); continue
@@ -459,6 +459,16 @@ for x in csv.DictReader(open(SDG + "gain_sdg_values_promoted.csv", encoding="utf
     C(iso)["rep"].append([x["sdg"], x["value"], x["population"], x["source"], x["page"], x["method"], _rk.get("img", ""), _rk.get("w", 0), _rk.get("h", 0), _rk.get("page", ""),
                           (_rs.get("url", "") + ("#page=%s" % _rk["page"] if _rs.get("url_kind") == "pdf" and _rk.get("page") else "")), _rs.get("title", ""), ", ".join(v for v in (_rs.get("publisher", ""), _rs.get("year", "")) if v), _rk.get("check", ""),
                           _nat.get("|".join([x["country"], x["sdg"], x["value"]])) or _nat.get("|".join([x["country"], x["sdg"], ""])) or ""])
+# host or whole-country value the report itself gives beside the displaced one, e.g. "IDP (vs 75% host)": same source, no asterisk
+_vs = re.compile(r"^(.*?)[ ,(]+vs (more than |about )?(\d+(?:\.\d+)?)% ([^)]*)\)?$")
+for _c in ctry.values():
+    for _x in _c["rep"]:
+        m_ = _vs.match(_x[2])
+        if _x[14] or not m_: continue
+        lab = m_.group(4).strip() or "host"
+        if lab in ("national",) or lab == _c.get("n"): lab = "whole country"
+        _x[2] = m_.group(1).rstrip(" ,(") + (")" if m_.group(1).count("(") > m_.group(1).count(")") else "")
+        _x[14] = [(">" if m_.group(2) == "more than " else "") + m_.group(3) + "%", "", lab, _x[11] or _x[3], _x[10], "Same report as the displaced value.", True, "", "", "", None, "", None]
 for k, (cn, sv) in enumerate(surveys):
     iso = name2iso.get(cn)
     if iso: C(iso)["sv"].append(k)
@@ -576,6 +586,36 @@ loc = {p_[4]: p_ for p_ in cm["SSD"]["pts"]}
 maps["SSD"]["camps"] = [{"k": k_, "n": v, "x": loc[v][0], "y": loc[v][1]} for k_, v in CAMP.items() if v in loc]
 data["sub"]["map"] = maps
 data["sub"]["meta"]["ZMB"] = {"name": "Zambia", "survey": "UNHCR Forced Displacement Survey 2025", "g": ["Refugees", "Host Community", "Former Refugees"], "w": "wgh_strata_spec", "wl": "stratum weight; no province-level weight in the file", "unit": "province", "alias": {}, "pub": {"6.1.1": [98, 75], "6.2.1": [75, 29], "7.1.1": [24, 13]}}
+# whole population by region (DHS Program API, see mk_dhs.py), drawn beside the displaced value; camps placed in their region
+def _inside(x, y, d):
+    hit = False
+    for part in d.split("M")[1:]:
+        P_ = [tuple(map(float, v.split())) for v in part.rstrip("Z").split("L")]
+        for (x1, y1), (x2, y2) in zip(P_, P_[1:] + P_[:1]):
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: hit = not hit
+    return hit
+_dhs = json.load(open(os.path.join(HERE, "dhs_regional.json")))
+gen = {}
+for iso, o in _dhs.items():
+    if iso not in cm: continue
+    if iso in maps: areas = [(a["n"], a["d"]) for a in maps[iso]["areas"]]
+    elif "states" in cm[iso]: areas = [(a[1], a[0]) for a in cm[iso]["states"]]
+    else:
+        maps[iso] = {"w": cm[iso]["w"], "h": cm[iso]["h"], "areas": cmaps.adm(iso, cmaps.ATLAS.get(iso) or CJ[iso]["name"]), "camps": []}
+        areas = [(a["n"], a["d"]) for a in maps[iso]["areas"]]
+    names = {n for n, _ in areas}
+    for c, v in o["ind"].items():
+        miss = set(v["vals"]) - names
+        if miss: print("DHS regions with no outline", iso, c, sorted(miss))
+    where = {}
+    for p_ in cm[iso]["pts"]:
+        if p_[2] not in (0, 2, 3): continue
+        for n, d in areas:
+            if _inside(p_[0], p_[1], d): where.setdefault(n, []).append(p_[4] if len(p_) > 4 and p_[4] else None); break
+    gen[iso] = {"survey": o["survey"], "year": o["year"], "url": "https://www.statcompiler.com/", "ind": o["ind"],
+                "camps": {n: [len(L), sorted({x for x in L if x})[:8]] for n, L in where.items()}}
+data["sub"]["gen"] = gen
+print("regional whole-population values:", {k: list(v["ind"]) for k, v in gen.items()})
 ST = ["Adamawa", "Benue", "Borno", "Katsina", "Nasarawa", "Sokoto", "Yobe"]
 HH = [3284, 32421, 206753, 58, 1864, 3501, 3201]; PP = [19227, 187513, 877299, 382, 12249, 18707, 19451]
 def rv(vals, ns): return {s_: [v, n] for s_, v, n in zip(ST, vals, ns)}

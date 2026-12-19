@@ -71,6 +71,8 @@ const LAYER={
  idq:{n:'ID Questions',col:'#e0a93b',sub:'How refugees and IDPs are identified',live:'https://mitrovif.github.io/idq-map/map.html',t:'Where a questionnaire has been mapped against the EGRISS identification module, and which values were produced with those questions.'}};
 const LK=Object.keys(LAYER);
 const CZ=['','Armed conflict or war','Widespread violence','Discrimination or persecution','Rights violations by authorities','Other threats of violence','Natural disasters','Man-made events','A different threat'];
+const VBX={NOR:'160 250 240 300'};   // frame on the mainland: Svalbard is in the country outline and would take most of the map; .solo hides the neighbour layers, whose clipped edges show as bands when zoomed
+const RNN={'1.2.1':'Poverty','2.2.1':'Child stunting','2.2.2':'Child wasting','3.1.2':'Skilled birth care','3.8.1':'Antenatal care','4.2.1':'Early childhood development','4.2.2':'Organised learning before primary','4.4.1':'ICT skills','5.3.1':'Married before 18','8.3.1':'Informal work','8.5.2':'Unemployment','8.7.1':'Child labour','10.3.1':'Felt discriminated against','16.1.4':'Feeling safe walking alone','16.2.1':'Violent discipline of children','17.8.1':'Internet use'};
 const SNN={'6.1.1':'Improved drinking water source','6.2.1':'Improved sanitation facility','7.1.1':'Access to electricity','2.1.2':'Food insecurity (Food Consumption Score of 35 or less)','4.1.2':'Children aged 6 to 17 attending school','16.9.1':'Children under 5 whose birth is registered'};
 const SDGC={1:'#E5243B',2:'#DDA63A',3:'#4C9F38',4:'#C5192D',5:'#FF3A21',6:'#26BDE2',7:'#FCC30B',8:'#A21942',9:'#FD6925',10:'#DD1367',11:'#FD9D24',12:'#BF8B2E',13:'#3F7E44',14:'#0A97D9',15:'#56C02B',16:'#00689D',17:'#19486A'};
 const SDGN={1:'No poverty',2:'Zero hunger',3:'Good health and well-being',4:'Quality education',5:'Gender equality',6:'Clean water and sanitation',7:'Affordable and clean energy',8:'Decent work and economic growth',10:'Reduced inequalities',11:'Sustainable cities and communities',16:'Peace, justice and strong institutions',17:'Partnerships for the goals'};
@@ -84,6 +86,15 @@ let layer='gain', level='world', view='3d', gSel='SSD', chosen=false, gGoal=null
 let fSrc=null, fInd=null, fEx=null, fSv=null, mapInd=null, mapG=0, hitSrc=null, belowDone={};
 const fmt=n=>Number(n).toLocaleString('en');
 const sdgRows=iso=>{const o=[];Q.sdg.forEach(d=>d.rows.forEach(r=>{if(r.iso===iso)o.push([d,r])}));return o};
+// a value read from a report that has a comparison value (host or whole country): drawn on the map like a national survey value, with the swipe between the two
+const bbOf=(iso,m)=>{ const v=VBX[iso]; if(!v) return [...m.bb,1]; const [x,y,w,h]=v.split(' ').map(Number); return [x+w*.1,x+w*.9,y+h*.1,y+h*.9,w/m.w*.95] };
+// repOn: country|indicator of a report value picked from its own chip
+let repPick=0, repOn=false; const pctN=v=>{const m=String(v||'').replace(',','.').match(/[0-9.]+/); return m?+m[0]:null};
+const GUNIT={RWA:'province',KEN:'county',COD:'province',MWI:'region',NGA:'state'};
+const genOf=(iso,code)=>{ const G=Q.sub.gen&&Q.sub.gen[iso]; return G&&repOn===iso+'|'+code&&G.ind[code]?Object.assign({survey:G.survey,year:G.year,camps:G.camps,unit:GUNIT[iso]||'region'},G.ind[code]):null };
+function repRows(iso){ const c=Q.ctry[iso], seen=new Set(); return c?c.rep.filter(x=>{ if(!x[14]||pctN(x[1])==null||pctN(x[14][0])==null) return false; const k=x[0]+'|'+x[1]+'|'+x[14][0]; if(seen.has(k)) return false; seen.add(k); return true }):[] }   // the report file repeats some rows
+function repNR(iso){ if(repOn!==iso+'|'+mapInd||!mapInd||mapInd==='__cause') return undefined; const L=repRows(iso).filter(x=>x[0]===mapInd); if(!L.length) return undefined; const x=L[Math.min(repPick,L.length-1)], up=t=>t?t[0].toUpperCase()+t.slice(1):t;
+  return [{c:x[0],n:(Q.sdg.find(d=>d.c===x[0])||{}).n||SNN[x[0]]||RNN[x[0]]||x[0]},{r:pctN(x[1]),h:pctN(x[14][0]),g1:up(x[2]),g2:(G=>G?'Whole population by '+G.unit+', DHS '+G.year+'*':up(x[14][2])+(x[14][1]?', '+x[14][1]:'')+(x[14][6]?'':'*'))(genOf(iso,x[0]))},'rep',x] }
 function surveysOf(iso){const m=new Map(); sdgRows(iso).forEach(([d,r])=>{if(!m.has(r.src))m.set(r.src,[]);m.get(r.src).push([d,r])}); return m}
 function has(iso,L){const c=Q.ctry[iso]; if(!c) return 0; return L==='gain'?c.ex.length:L==='sdg'?(sdgRows(iso).length+c.rep.length+(Q.sub.rep[iso]?1:0)):(c.sv.length||(c.cz.some(z=>z[3]>0)?1:0))}
 const any=iso=>LK.some(L=>has(iso,L));
@@ -321,7 +332,7 @@ function buildCountryMap(iso){
   if(!m){ $('cmap').innerHTML=outlineSvg(iso); return }
   const pc=g=>g===0||g===3?'pr':g===2?'pi':'po', pn=g=>g===0||g===3?'Refugee or asylum-seeker location':g===2?'IDP location':'Other location';
   const K=relKit(iso,m,''), rel=K.rel;
-  let s=`<svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Map of ${esc(Q.ctry[iso].n)}">${K.head}<g id="m-idp">`;
+  let s=`<svg viewBox="${VBX[iso]||'0 0 '+m.w+' '+m.h}"${VBX[iso]?' class="solo"':''} role="img" aria-label="Map of ${esc(Q.ctry[iso].n)}">${K.head}<g id="m-idp">`;
   if(m.areas){ const mx=Math.max(1,...m.areas.map(a=>a[3])); s+=m.areas.map(a=>a[3]?`<path class="ia" d="${a[0]}" fill="${idpCol(a[3],mx)}" ${tipA(a[1]+', '+a[2],fmt(a[3])+' internally displaced people')}/>`:'').join('') }
   else if(m.states){ const mx=Math.max(1,...m.states.map(a=>a[4])); s+=m.states.map(a=>a[4]?`<path class="ia" d="${a[0]}" fill="${idpCol(a[4],mx)}" ${tipA(a[1],fmt(a[4])+' internally displaced people')}/>`:'').join('') }
   s+='</g><g id="m-adm">'+(adm?adm.areas.map(a=>`<path class="ar" data-k="${esc(a.n)}" d="${a.d}"/>`).join(''):'')+(m.states?m.states.map(a=>`<path class="ar" data-k="${esc(a[1])}" d="${a[0]}"/>`).join(''):'')+'</g>';
@@ -332,19 +343,19 @@ function buildCountryMap(iso){
   const lab=(k,x,y,an,nm)=>`<text class="lv" data-k="${esc(k)}" x="${x}" y="${y}" text-anchor="${an}" font-size="15" font-weight="600"></text><text class="ln" data-k="${esc(k)}" x="${x}" y="${y+13}" text-anchor="${an}" font-size="10">${esc(nm)}</text>`;
   if(adm) s+=adm.areas.map(a=>{const isl=a.n.startsWith('Islamabad'); return lab(a.n,isl?a.cx+12:a.cx,isl?a.cy+12:a.cy,isl?'start':'middle',isl?'Islamabad':a.n)}).join('');
   if(m.states) s+=m.states.map(a=>lab(a[1],a[2],a[3],'middle',a[1])).join('');
-  s+=`</g><g id="m-nat" style="opacity:0"><text class="a" x="${(m.bb[0]+m.bb[1])/2}" y="${(m.bb[2]+m.bb[3])/2}" text-anchor="middle" font-size="44" font-weight="600"></text><text class="b" x="${(m.bb[0]+m.bb[1])/2}" y="${(m.bb[2]+m.bb[3])/2+22}" text-anchor="middle" font-size="13"></text>`;
+  s+=`</g>${(B=>`<g id="m-nat" style="opacity:0"><text class="a" x="${(B[0]+B[1])/2}" y="${(B[2]+B[3])/2}" text-anchor="middle" font-size="${44*B[4]}" font-weight="600"></text><text class="b" x="${(B[0]+B[1])/2}" y="${(B[2]+B[3])/2+22*B[4]}" text-anchor="middle" font-size="${13*Math.max(B[4],.6)}"></text>`)(bbOf(iso,m))}`;
   $('cmap').innerHTML=s+'</g></svg>';
 }
 function swipeGroups(){ const iso=gSel, S=Q.sub, V=mapInd&&S.val[iso]?S.val[iso][mapInd]:null, M=S.meta[iso];
   if(V&&M.g.length>1) return [M.g[0],M.g[Math.max(1,mapG)]||M.g[1]];
-  const NR=(!V&&mapInd&&mapInd!=='__cause'&&fSrc&&!(S.rep[iso]&&S.rep[iso].ind[mapInd])&&surveysOf(iso).get(fSrc)||[]).find(([d])=>d.c===mapInd);
+  const NR=repNR(iso)||(!V&&mapInd&&mapInd!=='__cause'&&fSrc&&!(S.rep[iso]&&S.rep[iso].ind[mapInd])&&surveysOf(iso).get(fSrc)||[]).find(([d])=>d.c===mapInd);
   return NR&&NR[1].h!=null?[NR[1].g1,NR[1].g2||'Host']:null }
 let swX=.5;
 function setSwipe(x){ swX=Math.max(.04,Math.min(.96,x)); const p=(swX*100).toFixed(2)+'%'; $('cmap').style.clipPath=`inset(0 ${(100-swX*100).toFixed(2)}% 0 0)`; $('cmap2').style.clipPath=`inset(0 0 0 ${p})`; $('swipe').style.left=p }
 function paintMap(){
   const iso=gSel; if(mapIso!==iso) buildCountryMap(iso);
   const m=Q.cm[iso], sw=$('swipe'), c2=$('cmap2'), sg=m&&layer==='sdg'?swipeGroups():null, code=mapInd&&mapInd!=='__cause'&&(sg||Q.sub.val[iso]&&Q.sub.val[iso][mapInd])?mapInd:null, bd=$('mapbadge');
-  bd.hidden=!code; if(code) bd.innerHTML=`${gicon(code,40)}<span><b>${esc(code)}</b><small>${esc(SNS[code]||(Q.sdg.find(d=>d.c===code)||{n:''}).n)}</small></span>`;
+  bd.hidden=!code; if(code) bd.innerHTML=`${gicon(code,40)}<span><b>${esc(code)}</b><small>${esc(SNS[code]||(Q.sdg.find(d=>d.c===code)||{}).n||RNN[code]||'')}</small></span>`;
   if(!m){ sw.hidden=true; c2.innerHTML=''; $('cmap').style.clipPath=''; return }
   if($('cmap').dataset.cov){ $('cmap').querySelectorAll('#m-pts [data-g]').forEach(p=>p.style.opacity=''); $('cmap').querySelectorAll('#m-camps circle').forEach(k=>k.style.fill=''); delete $('cmap').dataset.cov }
   paintInto($('cmap'),sg?0:mapG,sg?-1:0);
@@ -352,15 +363,16 @@ function paintMap(){
   else { sw.hidden=true; c2.innerHTML=''; $('cmap').style.clipPath='' }
 }
 function paintInto(root,g,side){ const iso=gSel, m=Q.cm[iso];
-  const S=Q.sub, M=S.meta[iso], V=mapInd&&S.val[iso]?S.val[iso][mapInd]:null, R=mapInd&&S.rep[iso]?S.rep[iso].ind[mapInd]:null, cause=mapInd==='__cause', NR=(!V&&!R&&!cause&&mapInd&&fSrc&&surveysOf(iso).get(fSrc)||[]).find(([d])=>d.c===mapInd), NV=NR?[NR[1].r,NR[1].h][g]:null, base=!V&&!R&&!cause&&NV==null, rmp=(V||NR)?rampOf(mapInd):ramp;
-  const land=root.querySelector('.land'), nt=q0=>root.querySelector(q0); land.style.fill=NV!=null?rmp(NV):''; const natT=nt('#m-nat'); if(natT){ const nx=(m.bb[0]+m.bb[1])/2+(side||0)*(m.bb[1]-m.bb[0])*.24; natT.querySelectorAll('text').forEach(t=>t.setAttribute('x',nx)); natT.style.opacity=NV!=null?1:0; if(NV!=null){ natT.querySelector('.a').textContent=NV+'%'; natT.querySelector('.b').textContent=[NR[1].g1,NR[1].g2||'Host'][g]+(side?'':' · national value only') } }
-  const val=k=>V?V.areas[((M.alias||{})[k]||k)+'|'+M.g[g]]:R?R.vals[k]:null;
+  const S=Q.sub, M=S.meta[iso], V=mapInd&&S.val[iso]?S.val[iso][mapInd]:null, R=mapInd&&S.rep[iso]?S.rep[iso].ind[mapInd]:null, cause=mapInd==='__cause', NR=repNR(iso)||(!V&&!R&&!cause&&mapInd&&fSrc&&surveysOf(iso).get(fSrc)||[]).find(([d])=>d.c===mapInd), GG=g===1&&NR&&NR[2]==='rep'?genOf(iso,mapInd):null, NV=NR&&!GG?[NR[1].r,NR[1].h][g]:null, base=!V&&!R&&!cause&&NV==null, rmp=(V||NR)?rampOf(mapInd):ramp;
+  const land=root.querySelector('.land'), nt=q0=>root.querySelector(q0); land.style.fill=NV!=null?rmp(NV):''; const natT=nt('#m-nat'); if(natT){ const B=bbOf(iso,m), nx=(B[0]+B[1])/2+(side||0)*(B[1]-B[0])*(B[4]<1?.3:.24); natT.querySelectorAll('text').forEach(t=>t.setAttribute('x',nx)); natT.style.opacity=NV!=null?1:0; if(NV!=null){ natT.querySelector('.a').textContent=NV+'%'; natT.querySelector('.b').textContent=[NR[1].g1,NR[1].g2||'Host'][g]+(side?'':' · national value only') } }
+  const val=k=>V?V.areas[((M.alias||{})[k]||k)+'|'+M.g[g]]:R?R.vals[k]:GG&&GG.vals[k]!=null?[GG.vals[k]]:null;
+  if(GG) land.style.fill=''; root.classList.toggle('gen',!!(NR&&NR[2]==='rep'&&Q.sub.gen&&Q.sub.gen[iso]&&Q.sub.gen[iso].ind[mapInd]));
   const top=m.states?new Set([...m.states].sort((a,b)=>b[4]-a[4]).slice(0,6).filter(a=>a[4]).map(a=>a[1])):null;
   const q=id=>root.querySelector('#'+id);
-  q('m-idp').style.opacity=base?1:0; q('m-cz').style.opacity=cause?1:0; q('m-cz').style.pointerEvents=cause?'auto':'none'; czFocus(czSel); q('m-pts').style.opacity=base?.85:.28;
+  q('m-idp').style.opacity=base?1:0; q('m-cz').style.opacity=cause?1:0; q('m-cz').style.pointerEvents=cause?'auto':'none'; czFocus(czSel); q('m-pts').style.opacity=base||(NR&&NR[2]==='rep'&&Q.sub.gen&&Q.sub.gen[iso])?.85:.28;
   q('m-adm').style.pointerEvents=base&&m.states?'none':'auto'; { const nl=q('m-near'); if(nl) nl.style.opacity=base?1:.4; const ov=root.querySelector('.relief.ov'); if(ov) ov.style.opacity=base||cause?'':.4; const rb=root.querySelector('.relief.base'); if(rb) rb.style.opacity=NV!=null?0:'' }
   q('m-adm').querySelectorAll('.ar').forEach(p=>{ const k=p.dataset.k, c=val(k); p.classList.toggle('on',!!c); if(c) p.style.fill=rmp(c[0]);
-    p.setAttribute('data-tip',`<span class="tn">${esc(k)}</span>`+(c?`<span class="tq">${c[0]}%</span><span class="ts">${V?esc(SNN[mapInd])+' · '+esc(M.g[g])+' · '+c[1]+' households in the sample'+(c[1]<50?' (small)':''):esc(R.n)+' · '+fmt(c[1])+' '+R.nl}</span>`:`<span class="ts">${base?'No value shown: switch the map to an indicator':'No value for this area'}</span>`)) });
+    p.setAttribute('data-tip',`<span class="tn">${esc(k)}</span>`+(c?`<span class="tq">${c[0]}%</span><span class="ts">${GG?esc(GG.what)+' · whole population · DHS '+esc(GG.year)+(GG.camps[k]?'<br>Refugee or IDP sites in this '+GG.unit+': '+GG.camps[k][0]+(GG.camps[k][1].length?' ('+esc(GG.camps[k][1].join(', '))+(GG.camps[k][0]>GG.camps[k][1].length?', …':'')+')':''):''):V?esc(SNN[mapInd])+' · '+esc(M.g[g])+' · '+c[1]+' households in the sample'+(c[1]<50?' (small)':''):esc(R.n)+' · '+fmt(c[1])+' '+R.nl}</span>`:`<span class="ts">${base?'No value shown: switch the map to an indicator':'No value for this area'}</span>`)) });
   q('m-camps').querySelectorAll('circle').forEach(c=>{ const v0=V&&g===0&&V.camps?V.camps[c.dataset.k]:null, v=v0&&v0[1]>=10?v0:null; c.style.opacity=v?1:0; c.style.pointerEvents=v?'auto':'none'; if(v){ c.style.fill=rmp(v[0]); c.setAttribute('data-tip',`<span class="tn">${esc(c.dataset.n)}</span><span class="tq">${v[0]}%</span><span class="ts">${esc(SNN[mapInd])} · refugees · ${v[1]} households in the sample</span>`) } });
   q('m-lab').querySelectorAll('.lv').forEach(t=>{ const c=val(t.dataset.k); t.textContent=c?Math.round(c[0])+'%':''; });
   q('m-lab').querySelectorAll('.ln').forEach(t=>{ const k=t.dataset.k, c=val(k), show=c||(base&&(top?top.has(k):!k.startsWith('Islamabad'))); t.style.opacity=show?(c?.9:.75):0; t.setAttribute('y',+t.previousSibling.getAttribute('y')+(c?13:0)) });
@@ -370,9 +382,9 @@ function renderMapFoot(){
   const iso=gSel, m=Q.cm[iso], S=Q.sub, M=S.meta[iso], keys=subKeys(iso), V=mapInd&&S.val[iso]?S.val[iso][mapInd]:null, R=mapInd&&S.rep[iso]?S.rep[iso].ind[mapInd]:null;
   const g=m?m.pts.reduce((o,p)=>{const k=p[2]===0||p[2]===3?'r':p[2]===2?'i':'o'; o[k]++; return o},{r:0,i:0,o:0}):{r:0,i:0,o:0};
   const pill=(cls,txt,title,body)=>/^(Exists|New|To confirm)$/.test(txt)?'':`<i class="pill ${cls}" tabindex="0" ${tipA(title,body)}>${txt}</i>`;
-  const NR=(!V&&!R&&mapInd&&mapInd!=='__cause'&&fSrc&&surveysOf(iso).get(fSrc)||[]).find(([d])=>d.c===mapInd);
+  const NR=repNR(iso)||(!V&&!R&&mapInd&&mapInd!=='__cause'&&fSrc&&surveysOf(iso).get(fSrc)||[]).find(([d])=>d.c===mapInd), RR=layer==='sdg'?repRows(iso):[];
   let leg='', notes=''; const rmp=(V||NR)?rampOf(mapInd):ramp, sg=layer==='sdg'&&m?swipeGroups():null;
-  if(NR){ leg=`<span style="flex:1 1 200px"><span>0%</span><i style="flex:1;height:8px;border-radius:1px;background:linear-gradient(90deg,${[0,25,50,70,85,100].map(v=>rmp(v)+' '+v+'%').join(',')})"></i><span>100%</span></span>`; notes=pill('plain','National','One value for the whole country','This indicator has not been calculated below country level for this survey yet, so the map shows the national value.') }
+  if(NR){ leg=`<span style="flex:1 1 200px"><span>0%</span><i style="flex:1;height:8px;border-radius:1px;background:linear-gradient(90deg,${[0,25,50,70,85,100].map(v=>rmp(v)+' '+v+'%').join(',')})"></i><span>100%</span></span>`; notes=NR[2]==='rep'?pill('plain','National','One value for the whole country','Read from a published report. The report gives no values below country level for this group, so the map shows the national value on each side of the divider.')+(NR[3][14][6]?'':pill('flag','*','Different source','The right side comes from a different national source: '+esc(NR[3][14][9]||NR[3][14][3])+', '+esc(NR[3][14][1])+', in the UN SDG Global Database. The displaced value is from '+esc(NR[3][11]||NR[3][3])+(NR[3][14][7]?', '+esc(NR[3][14][7]):'')+'.')):pill('plain','National','One value for the whole country','This indicator has not been calculated below country level for this survey yet, so the map shows the national value.') }
   else if(mapInd==='__cause'){ const cs=[...new Set(Q.cpts[iso].map(p=>p[2]))].sort(); leg=cs.map(k=>`<span><i class="d" style="background:${CAUSE_COL[k]}"></i>${CZ[k]}</span>`).join('')+'<span>larger circle = more people</span>'; notes=pill('ok','Exists','Displacement by cause','Places where people were displaced, by cause, from the causing events analysis in the ID Questions repository. The '+Q.cpts[iso].length+' largest records are shown.') }
   else if(!mapInd){
     leg=(g.r?`<span><i class="d" style="background:#7df3f7"></i>${fmt(g.r)} refugee locations</span>`:'')+(g.i?`<span><i class="d" style="background:#ffd166;${diam}"></i>${fmt(g.i)} IDP locations</span>`:'')+(g.o?`<span><i class="d" style="background:#8b98b3"></i>${fmt(g.o)} other</span>`:'')+(m&&m.states?`<span><i class="g"></i>IDPs by ${esc(m.areas?m.lay.unit:m.lay.parent)}</span>`:'')||'<span>No locations recorded.</span>';
@@ -382,8 +394,8 @@ function renderMapFoot(){
     notes=V?pill('new','New','Calculated from microdata',esc(M.survey)+', by '+M.unit+(V.camps?' and by camp':'')+'. '+esc(M.wl)+'.')+pill('tbc','To confirm','Read with care','The survey was designed for national or stratum estimates. Small cells are marked; confidence intervals are not calculated yet.')
       :pill('new','New','From a published table','Share of '+esc(R.of)+'. '+esc(R.tbl)+'. Not calculated from microdata.')+(m&&m.areas?pill('plain','Levels','Two levels on one map','Population is counted by '+esc(m.lay.unit)+'; these values exist only by '+esc(m.lay.parent)+'.'):'')+pill('flag','Check','Not an SDG indicator','It is what the report tabulates by state. Katsina rests on very few households.');
   }
-  $('stfoot').innerHTML=`<div class="chips" id="mapchips">${act('map','','Population','chip',`aria-pressed="${!mapInd}"`)}${Q.cpts[iso]?act('map','__cause','Displaced by cause','chip',`aria-pressed="${mapInd==='__cause'}"`):''}${keys.map(k=>act('map',k,(Q.sub.val[iso]?gicon(k):'')+esc(subName(iso,k)),'chip gch',`aria-pressed="${k===mapInd}" style="--gc:${Q.sub.val[iso]?gcolOf(k):'var(--teal)'}"`)).join('')}${NR?act('map',mapInd,gicon(mapInd)+esc(mapInd+' '+NR[0].n),'chip gch',`aria-pressed="true" style="--gc:${gcolOf(mapInd)}"`):''}${sg?(V&&M.g.length>2?`<span class="lnote" style="align-self:center;margin:0 2px 0 8px">${esc(M.g[0])} compared with</span>`+M.g.slice(1).map((x,i)=>act('mapg',i+1,esc(x),'chip',`aria-pressed="${i+1===Math.max(1,mapG)}"`)).join(''):''):V||NR&&NR[1].h!=null?`<span class="lnote" style="align-self:center;margin:0 2px 0 8px">for</span>`+(V?M.g:[NR[1].g1,NR[1].g2||'Host']).map((x,i)=>act('mapg',i,esc(x),'chip',`aria-pressed="${i===mapG}"`)).join(''):''}</div>
-    ${sg?`<p class="lnote" style="margin:0">Drag the divider on the map: ${esc(sg[0])} on the left, ${esc(sg[1])} on the right.</p>`:''}<div class="mleg">${leg}<span style="margin-left:auto;gap:5px">${notes}</span></div>`;
+  $('stfoot').innerHTML=`<div class="chips" id="mapchips">${act('map','','Population','chip',`aria-pressed="${!mapInd}"`)}${Q.cpts[iso]?act('map','__cause','Displaced by cause','chip',`aria-pressed="${mapInd==='__cause'}"`):''}${keys.map(k=>act('map',k,(Q.sub.val[iso]?gicon(k):'')+esc(subName(iso,k)),'chip gch',`aria-pressed="${k===mapInd}" style="--gc:${Q.sub.val[iso]?gcolOf(k):'var(--teal)'}"`)).join('')}${NR&&NR[2]!=='rep'?act('map',mapInd,gicon(mapInd)+esc(mapInd+' '+NR[0].n),'chip gch',`aria-pressed="true" style="--gc:${gcolOf(mapInd)}"`):''}${RR.map(x=>{const L=RR.filter(y=>y[0]===x[0]), j=L.indexOf(x); return act('maprep',x[0]+'|'+j,gicon(x[0])+esc(((Q.sdg.find(d=>d.c===x[0])||{}).n||SNN[x[0]]||RNN[x[0]]||x[0])+(L.length>1?' · '+x[2]:'')),'chip gch',`aria-pressed="${repOn===iso+'|'+mapInd&&mapInd===x[0]&&Math.min(repPick,L.length-1)===j}" style="--gc:${gcolOf(x[0])}"`)}).join('')}${sg?(V&&M.g.length>2?`<span class="lnote" style="align-self:center;margin:0 2px 0 8px">${esc(M.g[0])} compared with</span>`+M.g.slice(1).map((x,i)=>act('mapg',i+1,esc(x),'chip',`aria-pressed="${i+1===Math.max(1,mapG)}"`)).join(''):''):V||NR&&NR[1].h!=null?`<span class="lnote" style="align-self:center;margin:0 2px 0 8px">for</span>`+(V?M.g:[NR[1].g1,NR[1].g2||'Host']).map((x,i)=>act('mapg',i,esc(x),'chip',`aria-pressed="${i===mapG}"`)).join(''):''}</div>
+    ${sg?`<p class="lnote" style="margin:0">Drag the divider on the map: ${esc(sg[0])} on the left, ${esc(sg[1])} on the right.</p>`:''}${(G=>G?`<p class="lnote" style="margin:4px 0 0">* Right of the divider: ${esc(G.what)}, whole population, by ${G.unit}, from the ${esc(Q.ctry[iso].n)} Demographic and Health Survey ${esc(G.year)} (national ${G.nat}%), a different source from the displaced value. Dots are refugee and IDP sites; hover a ${G.unit} to see which sites are in it. <a href="https://www.statcompiler.com/" target="_blank" rel="noopener">Source: DHS Program STATcompiler ↗</a></p>`:'')(NR&&NR[2]==='rep'?genOf(iso,mapInd):null)}<div class="mleg">${leg}<span style="margin-left:auto;gap:5px">${notes}</span></div>`;
 }
 
 /* ---- shared pieces used by more than one layer ---- */
@@ -424,7 +436,7 @@ function exCard(e,iso,btn){ const k=exLinks(iso,e[0]);
 const GN=['Refugees','Returnees','IDPs','Asylum-seekers','Stateless people','Others of concern'], GCOL=['#7df3f7','#8b98b3','#ffd166','#7df3f7','#b48ef0','#8b98b3'];
 function miniMap(iso){
   const m=Q.cm[iso], adm=Q.sub.map[iso]; if(!m) return outlineSvg(iso);
-  const K=relKit(iso,m,'k'); let s=`<svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Map of ${esc(Q.ctry[iso].n)}">${K.head}<g class="kidp">`;
+  const K=relKit(iso,m,'k'); let s=`<svg viewBox="${VBX[iso]||'0 0 '+m.w+' '+m.h}"${VBX[iso]?' class="solo"':''} role="img" aria-label="Map of ${esc(Q.ctry[iso].n)}">${K.head}<g class="kidp">`;
   if(m.areas){ const mx=Math.max(1,...m.areas.map(a=>a[3])); s+=m.areas.map(a=>a[3]?`<path class="ia" d="${a[0]}" fill="${idpCol(a[3],mx)}" ${tipA(a[1]+', '+a[2],fmt(a[3])+' internally displaced people')}/>`:'').join('') }
   else if(m.states){ const mx=Math.max(1,...m.states.map(a=>a[4])); s+=m.states.map(a=>a[4]?`<path class="ia" d="${a[0]}" fill="${idpCol(a[4],mx)}" ${tipA(a[1],fmt(a[4])+' internally displaced people')}/>`:'').join('') }
   s+='</g>'+K.rel('l','ov')+'<g>'+(adm?adm.areas.map(a=>`<path class="so ka" data-n="${esc(a.n)}" d="${a.d}"/>`).join(''):'')+(m.states?m.states.map(a=>`<path class="so ka" data-n="${esc(a[1])}" d="${a[0]}"/>`).join(''):'')+(m.areas?m.areas.map(a=>`<path class="so ka fine" data-n="${esc(a[1])}" d="${a[0]}"/>`).join(''):'')+'</g>';
@@ -540,9 +552,14 @@ function pOverview(){
    +(L==='idq'?testBand():'')+(L==='sdg'?vnrBand(L):'')+(L==='gain'?regBlock():'');
 }
 document.addEventListener('input',e=>{ if(e.target.id!=='cfind') return; const q=e.target.value.trim().toLowerCase(); let n=0; $('cfl').querySelectorAll('.crow').forEach(b=>{ const on=b.firstChild.textContent.toLowerCase().includes(q); b.hidden=!on; n+=on }); $('cfnone').hidden=n>0 });
+// the comparison under a report value: same source (no mark) or a different national source (asterisk, with source, years and a direct link)
+function natBox(x){ const n=x[14], diff=!n[6], lab=n[2]==='whole country'?'Whole country':n[2][0].toUpperCase()+n[2].slice(1), yd=n[7]&&n[1]&&n[7]!==n[1];
+  return `<div class="rnat${diff?' diff':''}"><span class="rnv">${esc(n[0])}${diff?'<sup>*</sup>':''}</span><span>${esc(lab)}, ${esc(n[1])}<br>`+
+    (diff?`<small><b>* Different source${yd?' and year':''}.</b> The national figure is for ${esc(n[1])}, ${n[12]?'from '+esc(n[12].pub)+'. It is newer than the UN SDG Global Database (series '+esc(n[8])+'), which stops earlier.':`from ${esc((n[9]||n[3]).replace(/, (19|20)\d\d$/,''))}, in the UN SDG Global Database (series ${esc(n[8])}${n[11]?', '+esc(n[11]):''}). It is the latest figure there.`} The displaced value${n[7]?' is for '+esc(n[7])+' and':''} comes from the report below.${n[10]?` For ${esc(n[10][0])}, the year nearest the displaced value, the national figure was ${esc(n[10][1])}.`:''}${n[5]?' '+esc(n[5]):''}<br>${n[12]?`<a href="${esc(n[12].url)}" target="_blank" rel="noopener">Source: ${esc(n[12].pub.split(',')[0].split(' (')[0])} ↗</a> · `:''}<a href="${esc(n[4])}" target="_blank" rel="noopener">${n[12]?'':'Source: '}UN SDG country profile, ${esc(Q.ctry[gSel]?Q.ctry[gSel].n:'')} ↗</a> · <a href="https://unstats.un.org/sdgs/dataportal/database" target="_blank" rel="noopener">SDG Global Database ↗</a></small>`
+          :`<small>${/^Same/.test(n[5]||'')?'':'Same source as the displaced value. '}${esc(n[5]||'')}${n[4]?`<br><a href="${esc(n[4])}" target="_blank" rel="noopener">Source: ${esc(n[3])} ↗</a>`:''}</small>`)+`</span></div>` }
 function repCard(x){ const pg=x[9]||x[4];
-  return `<div class="rcard" style="--gc:${gcolOf(x[0])}"><div class="itop">${goalTile(x[0])}<span><b style="font-weight:600">${esc((Q.sdg.find(d=>d.c===x[0])||{n:'Indicator '+x[0]}).n)}</b><br><small>${esc(x[2])}</small></span><b class="rv">${esc(x[1])}</b></div>
-    ${x[14]?`<div class="rnat"><span class="rnv">${esc(x[14][0])}</span><span>${esc(x[14][2]==='whole country'?'Whole country':x[14][2][0].toUpperCase()+x[14][2].slice(1))}, ${esc(x[14][1])}<br><small>${x[14][4]?`<a href="${esc(x[14][4])}" target="_blank" rel="noopener">${esc(x[14][3])} ↗</a>`:esc(x[14][3])}${x[14][5]?' · '+esc(x[14][5]):''}</small></span></div>`:''}
+  return `<div class="rcard" style="--gc:${gcolOf(x[0])}"><div class="itop">${goalTile(x[0])}<span><b style="font-weight:600">${esc((Q.sdg.find(d=>d.c===x[0])||{}).n||SNN[x[0]]||RNN[x[0]]||'Indicator '+x[0])}</b><br><small>${esc(x[2])}</small></span><b class="rv">${esc(x[1])}</b></div>
+    ${x[14]?natBox(x):''}
     ${x[13]?`<div class="fl"><i class="pill flag">Check</i><span>The report page says something different: ${esc(x[13])}</span></div>`:''}
     ${x[6]?`<p style="margin:8px 0 0"><a class="rlk" href="${SDGSITE}calculated.html#rep-${gSel}" target="_blank" rel="noopener">See the report page this was read from ↗</a></p>`:''}
     <p class="rsrc">${esc(x[11]||x[3])}${x[12]?' · '+esc(x[12]):''}${pg?' · page '+esc(pg):''}${x[10]?` · <a href="${esc(x[10])}" target="_blank" rel="noopener">Open the report ↗</a>`:''}</p></div>` }
@@ -1168,8 +1185,9 @@ document.addEventListener('click',e=>{
   else if(a==='goal'){ gGoal=gGoal===+v?null:+v; render() }
   else if(a==='world') zoomOut();
   else if(a==='view') setView(v);
-  else if(a==='map'){ mapInd=v||null; if(mapInd&&Q.sub.val[gSel]&&layer==='sdg'&&fSrc!=='__rep'){ const rows=fSrc&&surveysOf(gSel).get(fSrc); if(rows&&rows.some(([d])=>d.c===mapInd)) fInd=mapInd } render() }
+  else if(a==='map'){ repOn=false; mapInd=v||null; if(mapInd&&Q.sub.val[gSel]&&layer==='sdg'&&fSrc!=='__rep'){ const rows=fSrc&&surveysOf(gSel).get(fSrc); if(rows&&rows.some(([d])=>d.c===mapInd)) fInd=mapInd } render() }
   else if(a==='mapg'){ mapG=+v; render() }
+  else if(a==='maprep'){ const [c,j]=v.split('|'); mapInd=c; repPick=+j; repOn=gSel+'|'+c; render() }
   else if(a==='ex'){ fEx=+v; render() }
   else if(a==='exclose'){ fEx=null; render() }
   else if(a==='svclose'){ fSv=null; render() }

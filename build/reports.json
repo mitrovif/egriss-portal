@@ -579,15 +579,15 @@
   "Norway|1.2.1|41.8%|SSB StatBank table 12599|": {
    "img": "reports/nor_ssb_12599_lowincome2024.jpg",
    "w": 1100,
-   "h": 752,
+   "h": 413,
    "page": "",
    "found": true,
    "src": "SSB StatBank table 12599"
   },
   "Norway|1.2.1|47.3%|SSB resettled refugees article 2025|": {
    "img": "reports/nor_ssb_kvoteflyktninger_fig13.jpg",
-   "w": 759,
-   "h": 1112,
+   "w": 1100,
+   "h": 624,
    "page": "",
    "found": true,
    "src": "SSB resettled refugees article 2025"

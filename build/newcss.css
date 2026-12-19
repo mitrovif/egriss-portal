@@ -438,3 +438,7 @@ a.exr.reg{text-decoration:none}div.exr.reg{cursor:default}div.exr.reg:hover{tran
 .pill.vnr{background:none;border:1px solid #e0a93b;color:#f3cf7e;cursor:help}.crow .vt{font:500 9.5px var(--mono);font-style:normal;letter-spacing:.04em;color:#f3cf7e;border:1px solid rgba(224,169,59,.55);border-radius:2px;padding:1px 4px;margin-left:6px;vertical-align:1px}
 .vnrb{border-left:3px solid #e0a93b}.vnrb .clist{max-height:260px;overflow-y:auto}
 .vnrm{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;border-left:3px solid #e0a93b}.vnrm>div{min-width:0;flex:1 1 260px}
+
+svg.solo .relief.nb,svg.solo .near,svg.solo .nearline{display:none}
+.rnat.diff{border-left-color:var(--gold)}.rnat sup{color:var(--gold);font-size:.7em;margin-left:1px}.rnat small b{color:var(--gold);font-weight:600}
+#cmap.gen #m-pts circle,#cmap2.gen #m-pts circle{r:5px;fill:#0a1430;stroke:#fff;stroke-width:1.8px}#cmap.gen #m-pts,#cmap2.gen #m-pts{opacity:1!important}#cmap.gen #m-pts rect,#cmap2.gen #m-pts rect{fill:#0a1430;stroke:#ffd166;stroke-width:1.2px;transform-box:fill-box;transform-origin:center;scale:1.5}
